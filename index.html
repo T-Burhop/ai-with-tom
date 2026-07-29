@@ -3,128 +3,282 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Tools — AI With Tom</title>
-<meta name="description" content="Free, practical tools for business owners. No sign-up, no email required.">
+<title>AI With Tom — Practical AI for business owners</title>
+<meta name="description" content="Free tools that make AI actually useful for your business. Written by someone who builds this stuff for his own businesses first.">
+<meta property="og:title" content="AI With Tom — Practical AI for business owners">
+<meta property="og:description" content="Free tools that make AI actually useful for your business. No sign-up required.">
+<meta property="og:type" content="website">
 <style>
-  :root{
-    --bg:#ffffff; --surface:#f5f6f8; --border:#e3e5ea; --text:#16181d; --muted:#5d6470;
-    --ink:#0E1524; --accent:#2F6BFF; --accent-lt:#4D9CFF; --accent-tint:#EAF1FF;
-    --amber:#E8952B; --amber-tint:#FFF4E0;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#0d0e12; --surface:#171920; --border:#282b34; --text:#e9ebf0; --muted:#99a0ac;
-           --ink:#0a0d15; --accent:#7ea6ff; --accent-tint:#141c31; --amber-tint:#2a2013; }
-  }
+  :root{--bg:#fff;--surface:#f5f6f8;--border:#e3e5ea;--text:#16181d;--muted:#5d6470;
+    --ink:#0E1524;--accent:#2F6BFF;--accent-lt:#4D9CFF;--accent-tint:#EAF1FF;
+    --amber:#E8952B;--amber-tint:#FFF4E0;--amber-text:#6b4310;--bad:#9b2c2c;--bad-tint:#fbeaea;--good:#1f6f43;--good-tint:#e9f3ed}
+  @media (prefers-color-scheme:dark){:root{--bg:#0d0e12;--surface:#171920;--border:#282b34;--text:#e9ebf0;--muted:#99a0ac;
+    --ink:#0a0d15;--accent:#7ea6ff;--accent-tint:#141c31;--amber-tint:#2a2013;--amber-text:#e0a469;
+    --bad:#f08b8b;--bad-tint:#2b1717;--good:#5fc98c;--good-tint:#152f1e}}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);
-    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:780px;margin:0 auto;padding:0 20px 80px}
-  header{background:var(--ink);margin:0 -20px 44px;padding:56px 24px 52px}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:780px;margin:0 auto;padding:0 20px}
   .inner{max-width:780px;margin:0 auto}
-  .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-lt);font-weight:700;margin:0 0 16px}
-  h1{font-size:clamp(30px,7vw,44px);line-height:1.1;margin:0 0 16px;color:#fff;letter-spacing:-.02em}
-  .sub{color:#9FB4D9;font-size:17px;margin:0 0 22px;line-height:1.5}
-  .beats{color:var(--accent-lt);font-size:13px;font-weight:700;margin:0}
-  h2{font-size:22px;margin:44px 0 8px;letter-spacing:-.01em}
-  .lede{color:var(--muted);margin:0 0 28px}
-  .grid{display:grid;gap:14px}
+
+  nav{background:var(--ink);padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+  nav .inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  nav .brand{color:#fff;font-weight:700;font-size:15px;letter-spacing:-.01em;text-decoration:none}
+  nav .links{display:flex;gap:18px}
+  nav a.l{color:#9FB4D9;text-decoration:none;font-size:13.5px;font-weight:600}
+  nav a.l:hover{color:var(--accent-lt)}
+
+  header{background:var(--ink);padding:64px 20px 60px}
+  .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-lt);font-weight:700;margin:0 0 18px}
+  h1{font-size:clamp(32px,7vw,46px);line-height:1.08;margin:0 0 18px;color:#fff;letter-spacing:-.025em}
+  .sub{color:#9FB4D9;font-size:18px;margin:0 0 26px;line-height:1.5;max-width:600px}
+  .signup{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+  .signup input{flex:1;min-width:220px;padding:14px 16px;border-radius:8px;border:1px solid #2b3a55;background:#131b2c;color:#fff;font-size:15px;font-family:inherit}
+  .signup input::placeholder{color:#6b7d99}
+  .signup button{padding:14px 26px;border-radius:8px;border:none;background:var(--accent);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+  .signup button:hover{background:#1f57d0}
+  .smallprint{color:#6b7d99;font-size:12.5px;margin:0}
+
+  h2{font-size:clamp(24px,4.5vw,30px);margin:0 0 10px;letter-spacing:-.015em;line-height:1.2}
+  .lede{color:var(--muted);margin:0 0 26px;font-size:16.5px}
+  section{padding:56px 0;border-bottom:1px solid var(--border)}
+  section:last-of-type{border-bottom:none}
+
+  .grid{display:grid;gap:13px}
   a.card{display:block;text-decoration:none;color:inherit;background:var(--surface);
     border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;
-    padding:20px 22px;transition:transform .12s ease,border-color .12s ease}
+    padding:19px 21px;transition:transform .12s ease,border-left-color .12s ease}
   a.card:hover{transform:translateY(-2px);border-left-color:var(--amber)}
   a.card h3{margin:0 0 6px;font-size:17px;color:var(--accent);line-height:1.3}
-  a.card p{margin:0 0 10px;font-size:14.5px;line-height:1.5}
-  a.card .meta{margin:0;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.4px}
-  .note{background:var(--amber-tint);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;
-    padding:18px 20px;margin:30px 0;font-size:15px;line-height:1.55}
-  .note strong{display:block;margin-bottom:5px}
-  footer{background:var(--ink);margin:60px -20px 0;padding:38px 24px;color:#fff}
-  footer p{margin:0 0 6px;font-size:14px;line-height:1.55}
-  footer .handle{color:var(--accent-lt);font-weight:700;font-size:16px;margin-top:16px}
-  footer a{color:var(--accent-lt)}
+  a.card p{margin:0 0 9px;font-size:14.5px;line-height:1.5}
+  a.card .meta{margin:0;font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.4px}
+  h3.group{font-size:14px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:34px 0 12px}
+
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 0}
+  .col{border-radius:10px;padding:22px 20px}
+  .col.bad{background:var(--bad-tint);border:1px solid var(--border)}
+  .col.good{background:var(--good-tint);border:1px solid var(--border)}
+  .col .t{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;margin:0 0 14px}
+  .col.bad .t{color:var(--bad)}.col.good .t{color:var(--good)}
+  .col ul{margin:0;padding-left:18px}
+  .col li{margin-bottom:9px;font-size:14.5px;line-height:1.5}
+  @media (max-width:620px){.compare{grid-template-columns:1fr}}
+
+  .letter{background:var(--surface);border-left:5px solid var(--accent);border-radius:0 10px 10px 0;padding:26px 28px}
+  .letter p{margin:0 0 13px}.letter p:last-child{margin:0}
+  .sig{font-weight:700;color:var(--accent)}
+
+  .ladder{display:grid;gap:12px;margin-top:22px}
+  .rung{border:1px solid var(--border);border-radius:10px;padding:20px 22px;background:var(--surface)}
+  .rung .tag{font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--accent);margin:0 0 7px}
+  .rung h4{margin:0 0 6px;font-size:17px}
+  .rung p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.5}
+  .rung.now{border-left:4px solid var(--accent)}
+  .rung.soon{opacity:.72}
+
+  details{border-bottom:1px solid var(--border);padding:15px 0}
+  details summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";float:right;color:var(--accent);font-weight:700}
+  details[open] summary::after{content:"–"}
+  details p{margin:11px 0 0;color:var(--muted);font-size:15px}
+  details a{color:var(--accent)}
+
+  .cta{background:var(--amber-tint);border-left:5px solid var(--amber);border-radius:0 10px 10px 0;padding:24px 26px;margin:22px 0 0}
+  .cta p{margin:0 0 9px;font-size:15.5px}.cta p:last-child{margin:0}
+  .cta a{color:var(--accent);font-weight:700}
+
+  footer{background:var(--ink);padding:42px 20px;color:#fff}
+  footer p{margin:0 0 7px;font-size:14px;line-height:1.55}
+  footer .handle{color:var(--accent-lt);font-weight:700;font-size:16px;margin-top:16px;text-decoration:none;display:inline-block}
 </style>
 </head>
 <body>
 
+<nav>
+  <div class="inner">
+    <a class="brand" href="/">AI With Tom</a>
+    <div class="links">
+      <a class="l" href="#tools">Free tools</a>
+      <a class="l" href="#about">About</a>
+      <a class="l" href="#work">Work with me</a>
+    </div>
+  </div>
+</nav>
+
 <header>
   <div class="inner">
     <p class="eyebrow">AI With Tom</p>
-    <h1>Free tools for business owners</h1>
-    <p class="sub">Practical things you can use today. No sign-up, no email, nothing to buy.</p>
-    <p class="beats">Built for my own businesses first &nbsp;·&nbsp; If it works for me, I share it</p>
+    <h1>I run five businesses. I build the AI that runs them.</h1>
+    <p class="sub">Everything I work out, I write down and give away. Free tools for business owners who aren't technical and haven't got time to become technical.</p>
+
+    <form class="signup" action="#" method="post" onsubmit="return false;">
+      <input type="email" placeholder="Your email address" aria-label="Email address" required>
+      <button type="submit">Get it free</button>
+    </form>
+    <p class="smallprint">One email when there's something genuinely worth sending. No spam, unsubscribe whenever.</p>
   </div>
 </header>
 
 <div class="wrap">
 
-  <h2>Start here</h2>
-  <p class="lede">If you only do one, do this one. Everything else works better afterwards.</p>
+  <section id="tools">
+    <h2>Free tools</h2>
+    <p class="lede">Nothing gated, no email needed to read them. Every one of these I built for my own businesses first.</p>
 
-  <div class="grid">
-    <a class="card" href="business-brain.html">
-      <h3>The Business Brain</h3>
-      <p>One page that makes AI actually useful for your business. The reason every answer you've had so far felt generic.</p>
-      <p class="meta">20 MINUTES · USE IT FOR YEARS</p>
-    </a>
-  </div>
+    <h3 class="group" style="margin-top:0">Start here</h3>
+    <div class="grid">
+      <a class="card" href="business-brain.html">
+        <h3>The Business Brain</h3>
+        <p>One page that makes AI actually useful for your business. The reason every answer you've had so far felt generic.</p>
+        <p class="meta">20 MINUTES · USE IT FOR YEARS</p>
+      </a>
+    </div>
 
-  <h2>Find where your time and money go</h2>
-  <p class="lede">Three audits. Each one tends to turn up something you didn't know about your own business.</p>
+    <h3 class="group">Find where your time and money go</h3>
+    <div class="grid">
+      <a class="card" href="automate-first.html">
+        <h3>What Should I Automate First?</h3>
+        <p>Everyone says "automate it". Nobody says what. A four-test audit that finds where your week actually leaks — and which jobs to leave alone.</p>
+        <p class="meta">20 MINUTES · PEN AND PAPER</p>
+      </a>
+      <a class="card" href="subscriptions.html">
+        <h3>What Are You Paying For That You Don't Use?</h3>
+        <p>Open your bank statement and count the ones you'd forgotten about. The only cost-cutting exercise where nobody loses out.</p>
+        <p class="meta">40 MINUTES · PAYS BACK THIS MONTH</p>
+      </a>
+      <a class="card" href="contradiction-audit.html">
+        <h3>The Contradiction Audit</h3>
+        <p>Find the places your own business says two different things. I ran this on mine and found my price listed twice, differently.</p>
+        <p class="meta">30 MINUTES · SLIGHTLY UNCOMFORTABLE</p>
+      </a>
+    </div>
 
-  <div class="grid">
-    <a class="card" href="automate-first.html">
-      <h3>What Should I Automate First?</h3>
-      <p>Everyone says "automate it". Nobody says what. A four-test audit that finds where your week actually leaks — and which jobs to leave alone.</p>
-      <p class="meta">20 MINUTES · PEN AND PAPER</p>
-    </a>
-    <a class="card" href="subscriptions.html">
-      <h3>What Are You Paying For That You Don't Use?</h3>
-      <p>Open your bank statement and count the ones you'd forgotten about. The only cost-cutting exercise where nobody loses out.</p>
-      <p class="meta">40 MINUTES · PAYS BACK THIS MONTH</p>
-    </a>
-    <a class="card" href="contradiction-audit.html">
-      <h3>The Contradiction Audit</h3>
-      <p>Find the places your own business says two different things. I ran this on mine and found my price listed twice, differently.</p>
-      <p class="meta">30 MINUTES · SLIGHTLY UNCOMFORTABLE</p>
-    </a>
-  </div>
+    <h3 class="group">Win more of the work you're already getting</h3>
+    <div class="grid">
+      <a class="card" href="follow-up-machine.html">
+        <h3>The Follow-Up Machine</h3>
+        <p>You're not losing jobs on price. You're losing them on Tuesday. Four messages, written once, that stop work slipping away quietly.</p>
+        <p class="meta">AN AFTERNOON · PAYS BACK IMMEDIATELY</p>
+      </a>
+      <a class="card" href="question-bank.html">
+        <h3>The Customer Question Bank</h3>
+        <p>You've answered the same twelve questions for years. Answer them once, properly, and stop retyping them from memory.</p>
+        <p class="meta">AN HOUR · SAVES AN HOUR A WEEK</p>
+      </a>
+    </div>
 
-  <h2>Win more of the work you're already getting</h2>
-  <p class="lede">Most lost jobs aren't lost to a competitor. They're lost to silence.</p>
+    <h3 class="group">Get it out of your head</h3>
+    <div class="grid">
+      <a class="card" href="handover-doc.html">
+        <h3>The Handover Doc</h3>
+        <p>What happens to your business if you're ill for two weeks? Not "would it survive" — could anyone actually do your job on Monday?</p>
+        <p class="meta">90 MINUTES · DO IT ONCE</p>
+      </a>
+      <a class="card" href="weekly-review.html">
+        <h3>The Weekly Review</h3>
+        <p>Busy all week, couldn't tell you what happened. Twenty minutes on a Friday that stops next week being the same as last week.</p>
+        <p class="meta">20 MINUTES WEEKLY · TALK, DON'T TYPE</p>
+      </a>
+    </div>
+  </section>
 
-  <div class="grid">
-    <a class="card" href="follow-up-machine.html">
-      <h3>The Follow-Up Machine</h3>
-      <p>You're not losing jobs on price. You're losing them on Tuesday. Four messages, written once, that stop work slipping away quietly.</p>
-      <p class="meta">AN AFTERNOON · PAYS BACK IMMEDIATELY</p>
-    </a>
-    <a class="card" href="question-bank.html">
-      <h3>The Customer Question Bank</h3>
-      <p>You've answered the same twelve questions for years. Answer them once, properly, and stop retyping them from memory.</p>
-      <p class="meta">AN HOUR · SAVES AN HOUR A WEEK</p>
-    </a>
-  </div>
+  <section>
+    <h2>Most AI advice is written by people who don't run a business</h2>
+    <p class="lede">That's the whole difference, and it shows up in everything.</p>
 
-  <h2>Get it out of your head</h2>
-  <p class="lede">The things holding your business together that only you know.</p>
+    <div class="compare">
+      <div class="col bad">
+        <p class="t">The usual</p>
+        <ul>
+          <li>Written by content farms, not builders</li>
+          <li>"10 prompts that will change your life"</li>
+          <li>Tools reviewed by people who used them once</li>
+          <li>Assumes you've got a team and a budget</li>
+          <li>Sells you the demo, not the version that breaks</li>
+          <li>Free until the bit you actually needed</li>
+        </ul>
+      </div>
+      <div class="col good">
+        <p class="t">This</p>
+        <ul>
+          <li>I use all of it on my own businesses first</li>
+          <li>Real numbers — what it cost, what it saved</li>
+          <li>What broke, and how long it took to fix</li>
+          <li>Written for one person with no technical team</li>
+          <li>Tells you when <em>not</em> to automate something</li>
+          <li>Free, and stays free. Nothing gated</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-  <div class="grid">
-    <a class="card" href="handover-doc.html">
-      <h3>The Handover Doc</h3>
-      <p>What happens to your business if you're ill for two weeks? Not "would it survive" — could anyone actually do your job on Monday?</p>
-      <p class="meta">90 MINUTES · DO IT ONCE</p>
-    </a>
-    <a class="card" href="weekly-review.html">
-      <h3>The Weekly Review</h3>
-      <p>Busy all week, couldn't tell you what happened. Twenty minutes on a Friday that stops next week being the same as last week.</p>
-      <p class="meta">20 MINUTES WEEKLY · TALK, DON'T TYPE</p>
-    </a>
-  </div>
+  <section id="about">
+    <h2>Who's writing this</h2>
 
-  <div class="note">
-    <strong>These all work with whatever AI you already use.</strong>
-    ChatGPT, Claude, Gemini — it doesn't matter. Nothing here needs an app, a subscription, or any technical skill. If you can copy and paste, you can use all of it.
-  </div>
+    <div class="letter">
+      <p>I'm Tom. A year ago I'd never written a line of code.</p>
+      <p>I run a golf marketing company, work at a golf club, hold equity in a subscription box business, and I'm building this. Five things at once, no team, no budget to hire — which meant either doing less or finding leverage.</p>
+      <p>So I started building. AI agents that answer client enquiries at three in the morning. A second brain that knows all five businesses and works out which one I mean before I finish the sentence. Tools that scrape competitors and tell me what's actually working.</p>
+      <p>Most of it broke first. One automation of mine failed silently for <em>months</em> and nothing told me — I only found it because I went looking. That's the sort of thing nobody puts in a tutorial, and it's exactly the sort of thing you need to know.</p>
+      <p>I'm not an AI expert. I'm a business owner who got good at this because I had to, and I'm about eighteen months ahead of where you are. That turns out to be more useful than being an expert, because I still remember what it's like to not understand any of it.</p>
+      <p>Everything I work out, I write down. Then I put it here, free.</p>
+      <p class="sig">Tom</p>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>Where this goes</h2>
+    <p class="lede">Being straight with you about what this is and what it becomes.</p>
+
+    <div class="ladder">
+      <div class="rung now">
+        <p class="tag">Available now · free</p>
+        <h4>The tools above, and the emails</h4>
+        <p>Everything I've worked out, written down properly. No gate, no catch. This is most of what I know and it'll stay free.</p>
+      </div>
+      <div class="rung now">
+        <p class="tag">Available now · paid</p>
+        <h4>I'll build it with you</h4>
+        <p>If you've read the tools, tried it, and you're stuck — I take on a small number of businesses to build the thing properly. Usually agencies and solo founders drowning in admin. Cardiff and South Wales in person, anywhere else over a call.</p>
+      </div>
+      <div class="rung soon">
+        <p class="tag">Later</p>
+        <h4>A proper course</h4>
+        <p>Six weeks, taking you from "I use ChatGPT sometimes" to running your own AI setup that improves itself. It'll happen when I've built enough of these for other people to know exactly what to teach — not before.</p>
+      </div>
+    </div>
+
+    <div class="cta">
+      <p><strong>Want a hand with something?</strong></p>
+      <p>Message me on Instagram — <a href="https://www.instagram.com/ai_with_tom_/" target="_blank" rel="noopener">@ai_with_tom_</a>. Tell me what's eating your week and I'll tell you honestly whether it's a twenty-minute fix you can do yourself or something worth paying for.</p>
+      <p>Genuinely — most of the time it's the first one, and I'll say so.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+
+    <details>
+      <summary>Do I need to be technical?</summary>
+      <p>No. That's the entire point. Everything here works in ChatGPT, Claude or whatever you already use — copy, paste, done. If you can send an email you can use all of it. Nothing needs an app, a subscription or a terminal.</p>
+    </details>
+    <details>
+      <summary>Is this actually free, or free-until-the-good-bit?</summary>
+      <p>Actually free. Every tool is complete — nothing important is held back for a paid version. I'd rather you get the thing working and remember who gave it to you than half-work and feel sold to.</p>
+    </details>
+    <details>
+      <summary>What'll you email me?</summary>
+      <p>What I built that week and whether it worked. New tools when I make them. Occasionally something that went badly wrong, because that's usually more useful. If I've nothing worth saying I won't send anything.</p>
+    </details>
+    <details>
+      <summary>Which AI should I be using?</summary>
+      <p>The one you've already got. Honestly. People spend weeks choosing a tool and no time learning to brief it properly — and the briefing is where nearly all the difference is. Start with <a href="business-brain.html">The Business Brain</a> and you'll get more out of whatever you're using now.</p>
+    </details>
+    <details>
+      <summary>Do you use AI to write this?</summary>
+      <p>Not for the content, no. I build with AI constantly and I'll show you exactly how — but what you read here is mine, and the videos are real screens and real problems. There's enough AI-generated filler about AI already.</p>
+    </details>
+  </section>
 
 </div>
 
@@ -133,7 +287,7 @@
     <p><strong>Made by Tom Burhop.</strong></p>
     <p>I run five businesses and build this stuff for my own use first. If it works for me, I share it.</p>
     <p>Everything here is free and always will be. If something helps, tell me — and if it doesn't, tell me that too.</p>
-    <p class="handle">@ai_with_tom_</p>
+    <a class="handle" href="https://www.instagram.com/ai_with_tom_/" target="_blank" rel="noopener">@ai_with_tom_</a>
   </div>
 </footer>
 
