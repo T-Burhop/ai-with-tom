@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Contradiction Audit — AI With Tom</title>
+<meta name="description" content="Find the places your own business says two different things. 30 minutes, one prompt.">
+<style>
+  :root{--bg:#fff;--surface:#f5f6f8;--border:#e3e5ea;--text:#16181d;--muted:#5d6470;
+    --ink:#0E1524;--accent:#2F6BFF;--accent-lt:#4D9CFF;--accent-tint:#EAF1FF;--amber:#E8952B;--amber-tint:#FFF4E0;--amber-text:#6b4310}
+  @media (prefers-color-scheme:dark){:root{--bg:#0d0e12;--surface:#171920;--border:#282b34;--text:#e9ebf0;--muted:#99a0ac;
+    --ink:#0a0d15;--accent:#7ea6ff;--accent-tint:#141c31;--amber-tint:#2a2013;--amber-text:#e0a469}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px 70px}
+  header{background:var(--ink);margin:0 -20px 40px;padding:52px 24px 46px}
+  .inner{max-width:720px;margin:0 auto}
+  .back{display:inline-block;color:var(--accent-lt);text-decoration:none;font-size:13px;font-weight:700;margin-bottom:22px}
+  .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-lt);font-weight:700;margin:0 0 14px}
+  h1{font-size:clamp(28px,6.5vw,40px);line-height:1.12;margin:0 0 16px;color:#fff;letter-spacing:-.02em}
+  .sub{color:#9FB4D9;font-size:17px;margin:0 0 20px;line-height:1.5}
+  .beats{color:var(--accent-lt);font-size:13px;font-weight:700;margin:0}
+  h2{font-size:25px;margin:52px 0 14px;letter-spacing:-.01em;line-height:1.2}
+  h3{font-size:18px;margin:38px 0 6px;color:var(--accent);line-height:1.3}
+  p{margin:0 0 13px}
+  .pull{background:var(--accent-tint);border-left:5px solid var(--accent);border-radius:0 8px 8px 0;padding:22px 24px;margin:26px 0;font-size:18px;font-weight:700;line-height:1.4}
+  .why{background:var(--surface);border-radius:8px;padding:16px 20px;margin:0 0 8px;font-size:14.5px;line-height:1.55}
+  .why b{color:var(--accent)}
+  .amber{background:var(--amber-tint);border-left:5px solid var(--amber);border-radius:0 8px 8px 0;padding:22px 24px;margin:26px 0}
+  .amber .lab{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:var(--amber-text);margin:0 0 12px}
+  .amber p{margin:0 0 10px;font-size:15.5px}.amber p:last-child{margin:0}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0}
+  .step{background:var(--accent);color:#fff;border-radius:10px;padding:20px 14px;text-align:center}
+  .step .n{font-size:26px;font-weight:700;line-height:1}
+  .step .t{font-size:14px;font-weight:700;margin-top:10px}
+  .step .d{font-size:12.5px;opacity:.85;margin-top:4px;line-height:1.4}
+  @media (max-width:560px){.steps{grid-template-columns:1fr}}
+  .prompt{background:var(--surface);border-left:5px solid var(--accent);border-radius:0 8px 8px 0;padding:24px 26px;margin:22px 0;font-size:15px;line-height:1.6}
+  .prompt p{margin:0 0 10px}.prompt p:last-child{margin:0}
+  .prompt .b{margin:0 0 6px;padding-left:14px}
+  .example{background:var(--surface);border-left:5px solid var(--accent);border-radius:0 8px 8px 0;padding:24px 26px;margin:24px 0;font-size:14.5px;line-height:1.6}
+  .example .h{color:var(--accent);font-weight:700;margin:20px 0 4px}
+  .example .h:first-child{margin-top:0}
+  .example p{margin:0 0 4px}
+  em.q{color:var(--muted)}
+  footer{background:var(--ink);margin:56px -20px 0;padding:36px 24px;color:#fff}
+  footer p{margin:0 0 6px;font-size:14px;line-height:1.55}
+  footer .handle{color:var(--accent-lt);font-weight:700;font-size:16px;margin-top:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <a class="back" href="index.html">&larr; All free tools</a>
+    <p class="eyebrow">AI With Tom</p>
+    <h1>The Contradiction Audit</h1>
+    <p class="sub">Find the places your own business says two different things.</p>
+    <p class="beats">30 MINUTES &nbsp;·&nbsp; ONE PROMPT &nbsp;·&nbsp; SLIGHTLY UNCOMFORTABLE</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<h2>I found my own business quoting two different prices</h2>
+<p>I keep everything about my businesses written down — services, prices, results, who we're for. I'd have told you it was in good shape.</p>
+<p>Then I asked AI to read the lot and tell me where it disagreed with itself. It came back with my monthly retainer listed at <b>two different prices</b> in two different documents, both written by me, both current. I'd been quoting whichever one I happened to open first.</p>
+<p>It also found a client result quoted two different ways — and the wrong version was the one on my website.</p>
+
+<div class="pull">Every business that's been going more than a year is quietly contradicting itself somewhere. Almost nobody has ever checked.</div>
+
+<p>It isn't carelessness. It's what happens when you update a price on the website but not in the proposal template, or you write a new about-page and the old one stays live, or a member of staff answers a question slightly differently to how you would.</p>
+<p>Nobody notices, because no human ever reads all of it at once. That's the one thing AI is genuinely, boringly excellent at.</p>
+
+<h2>How to run it</h2>
+<div class="steps">
+  <div class="step"><div class="n">1</div><div class="t">Gather</div><div class="d">Everything customer-<br>facing you've written.</div></div>
+  <div class="step"><div class="n">2</div><div class="t">Paste the prompt</div><div class="d">It's just<br>below.</div></div>
+  <div class="step"><div class="n">3</div><div class="t">Pick the true one</div><div class="d">Then fix<br>everywhere else.</div></div>
+</div>
+
+<div class="amber">
+  <p class="lab">What to gather</p>
+  <p>Your website copy. Your price list. A recent proposal. A recent quote. Your social media bio. Any FAQ or terms. The last few sales emails you sent.</p>
+  <p>Copy and paste the text — you don't need files or anything clever. Ten minutes of copying is the whole setup.</p>
+</div>
+
+<h2>The prompt</h2>
+<p>Paste your documents first, then this underneath.</p>
+
+<div class="prompt">
+  <p>Everything above is written by me or my business, and all of it is currently in use.</p>
+  <p>Read all of it together and find every place where it <b>disagrees with itself</b>. I'm looking for:</p>
+  <p class="b">• The same thing described with different numbers — prices, timescales, results, team size</p>
+  <p class="b">• Claims in one place that another place contradicts</p>
+  <p class="b">• Different names for the same service</p>
+  <p class="b">• Anything that reads as out of date</p>
+  <p class="b">• Promises I appear to make in one document but not another</p>
+  <p>For each one, show me <b>both versions side by side</b> and tell me which document each came from. Don't guess which is correct — that's my job.</p>
+  <p>Then list anything a customer might reasonably ask that <b>none</b> of these documents answers.</p>
+  <p>Be thorough and blunt. I'd rather find it than be told it's fine.</p>
+</div>
+
+<h2>Why the prompt is built this way</h2>
+<p>Four deliberate choices. Understand these and you can write your own.</p>
+
+<h3>01 · "Show me both versions side by side"</h3>
+<div class="why"><b>Why it matters</b> — it forces the AI to show its evidence rather than assert a conclusion. If it can't produce both quotes, it hasn't found a real contradiction. This one instruction removes most of the made-up findings.</div>
+
+<h3>02 · "Don't guess which is correct"</h3>
+<div class="why"><b>Why it matters</b> — left to itself the AI will pick one and sound confident. It has no way of knowing which is true, and a confident wrong answer here is worse than no answer. <b>Only you know which price you actually charge.</b> Keep the judgement with the person who has it.</div>
+
+<h3>03 · "What does none of this answer?"</h3>
+<div class="why"><b>Why it matters</b> — the gaps are usually more valuable than the contradictions. Every unanswered question is either an email you have to write by hand or a customer who quietly goes elsewhere. This half of the audit tends to pay for itself faster.</div>
+
+<h3>04 · "Be thorough and blunt"</h3>
+<div class="why"><b>Why it matters</b> — AI defaults to being agreeable. Ask it to review your work and it will find three small things and tell you it's strong overall. You have to explicitly give it permission to be unkind, or you'll get a report that makes you feel good and changes nothing.</div>
+
+<h2>What you'll probably find</h2>
+<p>In rough order of how often it turns up.</p>
+
+<div class="example">
+  <p class="h">A price that changed everywhere except one place</p>
+  <p>Nearly universal. Usually the proposal template or an old landing page. Costs you money directly or makes you look careless in front of a customer.</p>
+  <p class="h">A result quoted three different ways</p>
+  <p>"Grew their traffic 300%" / "tripled their enquiries" / "3× growth". Same fact, three claims, and one of them is probably an exaggeration you didn't mean to make.</p>
+  <p class="h">A service you stopped offering</p>
+  <p>Still listed somewhere. You'll get enquiries for it and have to explain, which is a worse first impression than not listing it.</p>
+  <p class="h">Team size in the past tense</p>
+  <p>"Our team of six" when there are three of you. Common after a quiet year, and it's the sort of thing a customer can check.</p>
+  <p class="h">No answer to "how long does it take?"</p>
+  <p>The single most common gap. It's the second question every customer asks and it's almost never written down anywhere.</p>
+</div>
+
+<h2>Fix it once, in one place</h2>
+<p>The temptation is to go and correct all the documents. Do that and you'll be back here in six months, because you've fixed the symptoms and left the cause.</p>
+<p>The cause is that there's no single place where the true version lives. Every document is its own separate memory, and they drift.</p>
+<p>So write <b>one</b> document with the correct answer to everything you just found — real prices, real results, real team size, real timescales. Then correct the others from it, and update that one first from now on.</p>
+
+<div class="pull">One source of truth beats five well-maintained copies. Copies always drift; there's no version of this where they don't.</div>
+
+<p>This is also exactly what makes AI useful for the rest of your business — one accurate description of what you do, that everything else refers back to.</p>
+<p>Run the audit again in six months. It takes half an hour and it'll find something. It always does.</p>
+
+<h2>Where this goes next</h2>
+<p>If the audit turned up more than you expected, that's normal, and it's fixable in an afternoon. The one-document fix above is genuinely most of the answer.</p>
+<p><b>Do that first.</b> Everything else you might want AI to do for your business gets easier once there's one true version of what your business actually is.</p>
+
+</div>
+
+<footer>
+  <div class="inner">
+    <p><strong>Made by Tom Burhop</strong> — I run five businesses and build this stuff for my own use first.</p>
+    <p>If it works for me, I share it.</p>
+    <p class="handle">@ai_with_tom_</p>
+  </div>
+</footer>
+
+</body>
+</html>

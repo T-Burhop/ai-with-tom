@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Customer Question Bank — AI With Tom</title>
+<meta name="description" content="You've answered the same twelve questions for years. Answer them once, properly.">
+<style>
+  :root{--bg:#fff;--surface:#f5f6f8;--border:#e3e5ea;--text:#16181d;--muted:#5d6470;
+    --ink:#0E1524;--accent:#2F6BFF;--accent-lt:#4D9CFF;--accent-tint:#EAF1FF;--amber:#E8952B;--amber-tint:#FFF4E0;--amber-text:#6b4310}
+  @media (prefers-color-scheme:dark){:root{--bg:#0d0e12;--surface:#171920;--border:#282b34;--text:#e9ebf0;--muted:#99a0ac;
+    --ink:#0a0d15;--accent:#7ea6ff;--accent-tint:#141c31;--amber-tint:#2a2013;--amber-text:#e0a469}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px 70px}
+  header{background:var(--ink);margin:0 -20px 40px;padding:52px 24px 46px}
+  .inner{max-width:720px;margin:0 auto}
+  .back{display:inline-block;color:var(--accent-lt);text-decoration:none;font-size:13px;font-weight:700;margin-bottom:22px}
+  .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-lt);font-weight:700;margin:0 0 14px}
+  h1{font-size:clamp(28px,6.5vw,40px);line-height:1.12;margin:0 0 16px;color:#fff;letter-spacing:-.02em}
+  .sub{color:#9FB4D9;font-size:17px;margin:0 0 20px;line-height:1.5}
+  .beats{color:var(--accent-lt);font-size:13px;font-weight:700;margin:0}
+  h2{font-size:25px;margin:52px 0 14px;letter-spacing:-.01em;line-height:1.2}
+  h3{font-size:18px;margin:38px 0 6px;color:var(--accent);line-height:1.3}
+  p{margin:0 0 13px}
+  .pull{background:var(--accent-tint);border-left:5px solid var(--accent);border-radius:0 8px 8px 0;padding:22px 24px;margin:26px 0;font-size:18px;font-weight:700;line-height:1.4}
+  .why{background:var(--surface);border-radius:8px;padding:16px 20px;margin:0 0 8px;font-size:14.5px;line-height:1.55}
+  .why b{color:var(--accent)}
+  .amber{background:var(--amber-tint);border-left:5px solid var(--amber);border-radius:0 8px 8px 0;padding:22px 24px;margin:26px 0}
+  .amber .lab{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:var(--amber-text);margin:0 0 12px}
+  .amber p{margin:0 0 10px;font-size:15.5px}.amber p:last-child{margin:0}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0}
+  .step{background:var(--accent);color:#fff;border-radius:10px;padding:20px 14px;text-align:center}
+  .step .n{font-size:26px;font-weight:700;line-height:1}
+  .step .t{font-size:14px;font-weight:700;margin-top:10px}
+  .step .d{font-size:12.5px;opacity:.85;margin-top:4px;line-height:1.4}
+  @media (max-width:560px){.steps{grid-template-columns:1fr}}
+  .prompt{background:var(--surface);border-left:5px solid var(--accent);border-radius:0 8px 8px 0;padding:24px 26px;margin:22px 0;font-size:15px;line-height:1.6}
+  .prompt p{margin:0 0 10px}.prompt p:last-child{margin:0}
+  .prompt .b{margin:0 0 6px;padding-left:14px}
+  .example{background:var(--surface);border-left:5px solid var(--accent);border-radius:0 8px 8px 0;padding:24px 26px;margin:24px 0;font-size:14.5px;line-height:1.6}
+  .example .h{color:var(--accent);font-weight:700;margin:20px 0 4px}
+  .example .h:first-child{margin-top:0}
+  .example p{margin:0 0 4px}
+  em.q{color:var(--muted)}
+  footer{background:var(--ink);margin:56px -20px 0;padding:36px 24px;color:#fff}
+  footer p{margin:0 0 6px;font-size:14px;line-height:1.55}
+  footer .handle{color:var(--accent-lt);font-weight:700;font-size:16px;margin-top:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <a class="back" href="index.html">&larr; All free tools</a>
+    <p class="eyebrow">AI With Tom</p>
+    <h1>The Customer Question Bank</h1>
+    <p class="sub">You've answered the same twelve questions for years. Answer them once.</p>
+    <p class="beats">AN HOUR &nbsp;·&nbsp; SAVES AN HOUR A WEEK, FOREVER &nbsp;·&nbsp; NO APPS, NO SETUP</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<h2>It's the same twelve questions. It's always the same twelve.</h2>
+<p>How much is it. How long does it take. Do you cover my area. What's included. Can you do it before Christmas. Do I have to be in. What if I don't like it. How do I pay.</p>
+<p>You've answered these hundreds of times. Every single time, you've written the answer out fresh — slightly differently, from memory, usually while doing something else.</p>
+<p>And because it's only two minutes each time, it never feels like a problem worth solving.</p>
+
+<div class="pull">Two minutes, six times a week, is over 10 hours a year — spent typing things you already know.</div>
+
+<p>The hours aren't even the worst of it. Because you're answering from memory each time, <b>the answers drift</b>. The price you quote in a rush isn't quite the price on your website. The timescale you give when you're busy isn't the one you give when you're quiet.</p>
+<p>Nobody's lying. There just isn't a fixed answer anywhere, so every reply is a fresh improvisation.</p>
+
+<h2>How to do it</h2>
+<div class="steps">
+  <div class="step"><div class="n">1</div><div class="t">Harvest</div><div class="d">From real messages,<br>not memory.</div></div>
+  <div class="step"><div class="n">2</div><div class="t">Answer once</div><div class="d">Properly. The version<br>you'd stand by.</div></div>
+  <div class="step"><div class="n">3</div><div class="t">Put it to work</div><div class="d">Four places, and<br>they compound.</div></div>
+</div>
+
+<div class="amber">
+  <p class="lab">Harvest, don't invent</p>
+  <p>Do <b>not</b> sit down and think up the questions. You'll write the ones you wish people asked, and miss the awkward ones they actually do.</p>
+  <p>Open your last <b>thirty real enquiries</b> — email, WhatsApp, Instagram DMs, the contact form. Copy them out. That's the raw material, and it's the whole difference between a useful bank and a generic FAQ nobody reads.</p>
+</div>
+
+<h2>The prompt</h2>
+<p>Paste your thirty enquiries, then this underneath.</p>
+
+<div class="prompt">
+  <p>These are real enquiries my business has received.</p>
+  <p>Pull out <b>every question being asked</b>, including the ones asked indirectly — "I was wondering about pricing" is the question "how much is it".</p>
+  <p>Group them so near-identical questions become one. For each, tell me <b>how many times it came up</b> and give me the two or three different ways people phrase it.</p>
+  <p>Sort by how often it's asked.</p>
+  <p>Then flag separately:</p>
+  <p class="b">1. Any question that suggests they're <b>worried</b> about something, rather than just gathering facts</p>
+  <p class="b">2. Any question that shouldn't need asking, because it should be obvious from my website</p>
+  <p class="b">3. Anything asked only once or twice that struck you as a good question</p>
+  <p>Use their words, not marketing language.</p>
+</div>
+
+<div class="why"><b>Flag 1 is the valuable one</b> — <em class="q">"how do I know you'll turn up"</em> isn't a request for information, it's a worry. Worries lose you jobs silently, because nobody says <em class="q">"I didn't book you because I wasn't sure I could trust you."</em> Once you can see them written down, you can answer them before they're asked.</div>
+
+<div class="why"><b>Flag 2 is free money</b> — every question that <i>shouldn't</i> need asking is a hole in your website charging you an email each time. Fix the page and the question stops arriving. That's the only fix here that reduces the work rather than speeding it up.</div>
+
+<h2>Answering properly</h2>
+<p>This is the hour that matters. Write each one as if it's the last time.</p>
+
+<h3>01 · Give a real number</h3>
+<div class="why"><b>Why it matters</b> — <em class="q">"it depends"</em> is the most expensive phrase in small business. It depends on things you already know, so give the range and say what moves it: <em class="q">"Between £400 and £900 — depends mostly on the size of the room and whether it needs stripping first."</em> Nobody was ever put off by a range. Plenty are put off by evasion.</div>
+
+<h3>02 · Answer the worry, not just the question</h3>
+<div class="why"><b>Why it matters</b> — <em class="q">"do I need to be in?"</em> usually means <em class="q">"I don't know you and I'm uneasy about strangers in my house."</em> Answer the surface question and you've answered nothing. Say how it works, who'll be there, and what happens if they're not — and you've dealt with the actual objection.</div>
+
+<h3>03 · Write it once, at your best</h3>
+<div class="why"><b>Why it matters</b> — the whole point is that this version is better than the one you'd type on a Thursday evening with a customer waiting. Take the extra two minutes now; it gets used a hundred times. <b>This is the only part of the exercise where being slow is correct.</b></div>
+
+<h3>04 · Say the awkward things too</h3>
+<div class="why"><b>Why it matters</b> — what you don't do, where you won't travel, the minimum job you'll take. It feels like turning work away. It isn't — it's turning away the enquiries that were never going to convert, before they cost you an hour each. <b>Being clear about what you don't do is the cheapest filter you'll ever build.</b></div>
+
+<h2>Four places to use it</h2>
+
+<div class="example">
+  <p class="h">1 &nbsp;Replying to enquiries</p>
+  <p>Paste the bank into any AI chat above the enquiry and ask it to reply using your answers. It'll pick the right ones and put them in order. Two minutes becomes twenty seconds.</p>
+  <p class="h">2 &nbsp;Your website</p>
+  <p>The top ten, in their words as questions. Not a marketing FAQ — the real ones. This is the fix that makes questions stop arriving instead of just answering them faster.</p>
+  <p class="h">3 &nbsp;Anyone who answers your phone</p>
+  <p>Staff, a partner, whoever picks up when you can't. They now give <b>your</b> answer instead of a guess — usually the difference between a booking and a "he'll call you back".</p>
+  <p class="h">4 &nbsp;Content, without thinking of ideas</p>
+  <p>Every question is a post. You already know they're the things customers care about, because customers asked them. Twelve questions is three months of content you don't have to invent.</p>
+</div>
+
+<h2>Add the new one every time</h2>
+<p>When someone asks something that isn't in the bank, add it — with the answer you just gave. Thirty seconds, while it's fresh.</p>
+<p>Within a few months you'll have something no template or consultant could have produced, because it's built entirely from what <b>your</b> customers actually wanted to know.</p>
+<p>And a question that keeps arriving despite being answered on your website is telling you something specific: <b>people aren't finding that page.</b> That's a different problem, and now you can see it.</p>
+
+<div class="pull">You're not writing an FAQ. You're writing down what you already know, in one place, at your best.</div>
+
+<p>The knowledge was always there. It just lived in your head and got retyped, slightly differently, several hundred times.</p>
+
+<h2>Where this goes next</h2>
+<p>Once the bank exists, an obvious thought tends to follow: <em>if the answers are all written down, does someone need to be me to give them?</em></p>
+<p>That's the right question, and it's how something that answers enquiries automatically gets built — but the bank has to come first. <b>Every enquiry system that fails, fails because nobody wrote the answers down properly before automating them.</b></p>
+<p>Do the hour. It's useful on its own, and it's the thing everything else needs.</p>
+
+</div>
+
+<footer>
+  <div class="inner">
+    <p><strong>Made by Tom Burhop</strong> — I run five businesses and build this stuff for my own use first.</p>
+    <p>If it works for me, I share it.</p>
+    <p class="handle">@ai_with_tom_</p>
+  </div>
+</footer>
+
+</body>
+</html>

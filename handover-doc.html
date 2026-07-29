@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Handover Doc — AI With Tom</title>
+<meta name="description" content="What happens to your business if you're ill for two weeks? 90 minutes, do it once.">
+<style>
+  :root{--bg:#fff;--surface:#f5f6f8;--border:#e3e5ea;--text:#16181d;--muted:#5d6470;
+    --ink:#0E1524;--accent:#2F6BFF;--accent-lt:#4D9CFF;--accent-tint:#EAF1FF;--amber:#E8952B;--amber-tint:#FFF4E0;--amber-text:#6b4310}
+  @media (prefers-color-scheme:dark){:root{--bg:#0d0e12;--surface:#171920;--border:#282b34;--text:#e9ebf0;--muted:#99a0ac;
+    --ink:#0a0d15;--accent:#7ea6ff;--accent-tint:#141c31;--amber-tint:#2a2013;--amber-text:#e0a469}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px 70px}
+  header{background:var(--ink);margin:0 -20px 40px;padding:52px 24px 46px}
+  .inner{max-width:720px;margin:0 auto}
+  .back{display:inline-block;color:var(--accent-lt);text-decoration:none;font-size:13px;font-weight:700;margin-bottom:22px}
+  .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-lt);font-weight:700;margin:0 0 14px}
+  h1{font-size:clamp(28px,6.5vw,40px);line-height:1.12;margin:0 0 16px;color:#fff;letter-spacing:-.02em}
+  .sub{color:#9FB4D9;font-size:17px;margin:0 0 20px;line-height:1.5}
+  .beats{color:var(--accent-lt);font-size:13px;font-weight:700;margin:0}
+  h2{font-size:25px;margin:52px 0 14px;letter-spacing:-.01em;line-height:1.2}
+  h3{font-size:18px;margin:38px 0 6px;color:var(--accent);line-height:1.3}
+  p{margin:0 0 13px}
+  .pull{background:var(--accent-tint);border-left:5px solid var(--accent);border-radius:0 8px 8px 0;padding:22px 24px;margin:26px 0;font-size:18px;font-weight:700;line-height:1.4}
+  .why{background:var(--surface);border-radius:8px;padding:16px 20px;margin:0 0 8px;font-size:14.5px;line-height:1.55}
+  .why b{color:var(--accent)}
+  .amber{background:var(--amber-tint);border-left:5px solid var(--amber);border-radius:0 8px 8px 0;padding:22px 24px;margin:26px 0}
+  .amber .lab{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:var(--amber-text);margin:0 0 12px}
+  .amber p{margin:0 0 10px;font-size:15.5px}.amber p:last-child{margin:0}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0}
+  .step{background:var(--accent);color:#fff;border-radius:10px;padding:20px 14px;text-align:center}
+  .step .n{font-size:26px;font-weight:700;line-height:1}
+  .step .t{font-size:14px;font-weight:700;margin-top:10px}
+  .step .d{font-size:12.5px;opacity:.85;margin-top:4px;line-height:1.4}
+  @media (max-width:560px){.steps{grid-template-columns:1fr}}
+  .prompt{background:var(--surface);border-left:5px solid var(--accent);border-radius:0 8px 8px 0;padding:24px 26px;margin:22px 0;font-size:15px;line-height:1.6}
+  .prompt p{margin:0 0 10px}.prompt p:last-child{margin:0}
+  .prompt .b{margin:0 0 6px;padding-left:14px}
+  .example{background:var(--surface);border-left:5px solid var(--accent);border-radius:0 8px 8px 0;padding:24px 26px;margin:24px 0;font-size:14.5px;line-height:1.6}
+  .example .h{color:var(--accent);font-weight:700;margin:20px 0 4px}
+  .example .h:first-child{margin-top:0}
+  .example p{margin:0 0 4px}
+  em.q{color:var(--muted)}
+  footer{background:var(--ink);margin:56px -20px 0;padding:36px 24px;color:#fff}
+  footer p{margin:0 0 6px;font-size:14px;line-height:1.55}
+  footer .handle{color:var(--accent-lt);font-weight:700;font-size:16px;margin-top:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <a class="back" href="index.html">&larr; All free tools</a>
+    <p class="eyebrow">AI With Tom</p>
+    <h1>The Handover Doc</h1>
+    <p class="sub">What happens to your business if you're ill for two weeks?</p>
+    <p class="beats">90 MINUTES &nbsp;·&nbsp; DO IT ONCE, KEEP IT FOREVER &nbsp;·&nbsp; NO APPS, NO SETUP</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<h2>Answer it honestly. It's not a comfortable question.</h2>
+<p>Not "would it survive" — most businesses would, eventually. The real question is smaller and worse: <b>on Monday morning, could anyone actually do your job?</b></p>
+<p>Would they know which customer is waiting on a quote. Which supplier you don't use any more and why. That the invoice from that client always needs chasing twice. Where the spare key is. Which job you agreed to do at a discount as a favour, and shouldn't be charged full price for.</p>
+<p>For most owners the answer is no — and not because they're disorganised. It's because <b>the business runs on things they know rather than things that are written down</b>, and that difference is invisible until the day it isn't.</p>
+
+<div class="pull">Everything holding your business together that exists only in your head is a risk you've never priced.</div>
+
+<p>I didn't write mine because I was worried about being ill. I wrote it because I got sick of explaining my businesses from scratch every time I sat down to work on them — five businesses, and I kept re-explaining the same context.</p>
+<p>So I wrote one document that said what each business was, who it served, what was true right now. Then I realised what I'd actually built: <b>if I disappeared, someone could pick that file up and know where they stood.</b> It was a handover doc. I'd just made it for the wrong reason.</p>
+
+<h2>How to do it</h2>
+<div class="steps">
+  <div class="step"><div class="n">1</div><div class="t">Talk it out</div><div class="d">Seven sections.<br>Ramble at your phone.</div></div>
+  <div class="step"><div class="n">2</div><div class="t">Let AI sort it</div><div class="d">Prompt's<br>further down.</div></div>
+  <div class="step"><div class="n">3</div><div class="t">Tell someone</div><div class="d">A doc nobody knows<br>about isn't a handover.</div></div>
+</div>
+
+<h2>The seven sections</h2>
+<p>Ten minutes each. Section six is the one nobody thinks of and it matters most.</p>
+
+<h3>01 · What this business does, in plain terms</h3>
+<p><em class="q">What you sell, to whom, and how the money actually works.</em></p>
+<div class="why"><b>Why it matters</b> — write it for someone who knows nothing. Not a description you'd put on a website; the one you'd give a competent stranger on their first morning. Those are very different documents and only one of them is useful.</div>
+
+<h3>02 · What's in flight right now</h3>
+<p><em class="q">Every open job, quote, conversation. What stage it's at and what happens next.</em></p>
+<div class="why"><b>Why it matters</b> — this is the section that decays fastest, and it's the one that costs real money if it's missing. A quote nobody knew about is a job lost. Keep it short enough that updating it is a two-minute job, or you never will.</div>
+
+<h3>03 · The people</h3>
+<p><em class="q">Customers, suppliers, contractors. Not just names — <b>the history</b>.</em></p>
+<div class="why"><b>Why it matters</b> — a contact list is nearly useless. What's valuable is the bit you'd never write in a CRM: <em class="q">"always pays late but always pays"</em>, <em class="q">"don't ring before ten"</em>, <em class="q">"we did their extension, don't mention the delay"</em>. That's the knowledge that makes someone sound like they belong instead of like a stranger.</div>
+
+<h3>04 · Money</h3>
+<p><em class="q">What comes in, what goes out, when. Who's owed money and who owes you.</em></p>
+<div class="why"><b>Why it matters</b> — most owners can't produce this in under an hour, which is itself worth knowing. Include the dates things leave the account. Someone covering for you needs to know the rent goes out on the 3rd more than they need your P&amp;L.</div>
+
+<h3>05 · Where things live</h3>
+<p><em class="q">Accounts, files, tools, the physical stuff. Where each one is and who has access.</em></p>
+<div class="why"><b>Why it matters</b> — people discover during this section that one email address controls everything and only they can get into it. That's worth finding out on a quiet Tuesday.<br><br><b>Do not put passwords in this document.</b> Write down <i>where</i> they're kept and <i>who</i> can reach them. If the answer is "in my head", a password manager with emergency access is an afternoon's work and solves it properly.</div>
+
+<h3>06 · What NOT to do</h3>
+<p><em class="q">The decisions you'd hate someone making on your behalf.</em></p>
+<div class="why"><b>Why it matters</b> — <b>nobody writes this section and it's the most valuable one.</b> Everyone documents how to do things. Almost nobody documents the lines they wouldn't cross.<br><br>Don't discount below this figure. Don't take work from that company. Don't promise a date in December. Don't use that supplier again, whatever they offer. A stand-in has no way of knowing any of it, and these are the mistakes that outlast your absence.</div>
+
+<h3>07 · When it goes wrong</h3>
+<p><em class="q">The three or four things that predictably break, and what you do about each.</em></p>
+<div class="why"><b>Why it matters</b> — you already know what they are. The van, the supplier who lets you down, the customer who kicks off. You handle them on instinct, which means nobody else can handle them at all.</div>
+
+<h2>The prompt</h2>
+<p>Talk through all seven, paste it in, then this underneath.</p>
+
+<div class="prompt">
+  <p>That's me talking through my business so that someone could run it if I couldn't.</p>
+  <p>Turn it into a handover document, organised under these headings: <b>What the business does · In flight now · People · Money · Where things live · What not to do · When it goes wrong.</b></p>
+  <p>Write it for a competent person who knows nothing about my business. Plain English, short sentences, no jargon they'd have to ask about.</p>
+  <p>Then — and this is the important bit — tell me:</p>
+  <p class="b">1. Where I've referred to something as if it's obvious, but haven't explained it</p>
+  <p class="b">2. Anything a stand-in would need on day one that I haven't mentioned at all</p>
+  <p class="b">3. Anywhere I'm the only person who can do something, or reach something</p>
+  <p>Be blunt about the gaps. A handover doc with holes in it is worse than none, because it'll be trusted.</p>
+</div>
+
+<div class="why"><b>The three questions at the end are the actual product</b> — anyone can tidy up notes. Being told <em class="q">"you've mentioned 'the usual arrangement' with a supplier four times and never said what it is"</em> is the bit you cannot do for yourself, because it's invisible from the inside.</div>
+
+<h2>It's not a document about being ill</h2>
+<p>Almost nobody who does this ever uses it for an emergency. What they get instead is the list of things they've been quietly carrying alone — and once it's on paper, most of it turns out to be fixable in an afternoon.</p>
+
+<div class="example">
+  <p class="h">One email address controls everything</p>
+  <p>Domain, bank, invoicing, socials — all recover to one inbox only you can open. Near-universal, and a genuinely bad single point of failure.</p>
+  <p class="h">A supplier arrangement that isn't written anywhere</p>
+  <p>An informal discount or priority agreed verbally years ago. Worth real money and it evaporates the moment you're not there to invoke it.</p>
+  <p class="h">Nobody else knows what anything costs</p>
+  <p>You price on instinct built over years. A stand-in either guesses or refuses the work. Usually the first thing worth writing down properly.</p>
+  <p class="h">The "when it goes wrong" section is embarrassingly short</p>
+  <p>Not because things don't go wrong, but because you never framed them as recurring problems. Writing them down is often the moment you realise one of them is fixable permanently.</p>
+</div>
+
+<div class="amber">
+  <p style="font-size:16.5px"><b>Now tell one person it exists and where to find it.</b></p>
+  <p>A partner, a family member, whoever would be picking up the pieces. A perfect handover document nobody knows about is worth precisely nothing — and this is the step people skip, because finishing it feels like finishing.</p>
+</div>
+
+<div class="pull">Update it the day something changes, not on a schedule. Schedules get missed; changes are memorable.</div>
+
+<p>New supplier, price change, customer gone — two minutes, same day. That's the only version of this that stays true for more than a month.</p>
+
+<h2>Where this goes next</h2>
+<p>Once it exists, it turns out to be useful for far more than emergencies. It's what you hand a new employee, what you give an accountant, and — if you ever sell — the thing a buyer asks for first. A business that can be handed over is worth more than one that can't, and it's the same document either way.</p>
+<p>It's also the best thing you can give an AI about your business, because it's the only document you'll ever write that assumes the reader knows nothing. <b>That's exactly the right assumption.</b></p>
+
+</div>
+
+<footer>
+  <div class="inner">
+    <p><strong>Made by Tom Burhop</strong> — I run five businesses and build this stuff for my own use first.</p>
+    <p>If it works for me, I share it.</p>
+    <p class="handle">@ai_with_tom_</p>
+  </div>
+</footer>
+
+</body>
+</html>
