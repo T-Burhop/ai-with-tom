@@ -29,6 +29,7 @@
   nav .links{display:flex;gap:18px}
   nav a.l{color:#9FB4D9;text-decoration:none;font-size:13.5px;font-weight:600}
   nav a.l:hover{color:var(--accent-lt)}
+  nav a.l.lead{color:#fff;font-weight:700}   /* tools are the priority action */
 
   /* Hero is the one centred block. Everything below it stays left-aligned —
      centred body copy is hard to read once it runs past a couple of lines. */
@@ -37,6 +38,21 @@
   h1{font-size:clamp(32px,7vw,46px);line-height:1.08;margin:0 0 18px;color:#fff;letter-spacing:-.025em;
     max-width:680px;margin-left:auto;margin-right:auto;text-wrap:balance}
   .sub{color:#9FB4D9;font-size:18px;margin:0 auto 26px;line-height:1.5;max-width:600px;text-wrap:pretty}
+
+  /* Hero actions. The tools are the primary goal and the newsletter is
+     secondary, so they get a solid button and a quiet link. If both were
+     buttons the page would be arguing with itself about what to do next.
+     Blue matches the Subscribe button exactly — one action colour sitewide. */
+  .hero-cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+    gap:12px 20px;margin:0 0 15px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;
+    transition:background .13s ease,transform .13s ease,border-color .13s ease}
+  .btn-primary{background:#2F6BFF;color:#fff;padding:15px 27px;border-radius:9px;
+    font-size:16.5px;letter-spacing:-.006em;box-shadow:0 6px 22px rgba(47,107,255,.32)}
+  .btn-primary:hover{background:#1E58EA;transform:translateY(-1px)}
+  .btn-ghost{color:#9FB4D9;font-size:15px;font-weight:600;padding:4px 1px;
+    border-bottom:1px solid rgba(159,180,217,.35)}
+  .btn-ghost:hover{color:#fff;border-bottom-color:#fff}
   /* No background or shadow here on purpose. Beehiiv's own container is
      transparent, so with this wrapper bare the title and subtitle sit straight
      on the hero and only their input pill reads as a control — no card seam.
@@ -147,6 +163,39 @@
   a.card .meta{margin:0;font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.4px}
   h3.group{font-size:14px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:34px 0 12px}
 
+  /* Arrow makes the cards read as destinations rather than boxes of text.
+     Done as a pseudo-element so all eight get it without touching the markup. */
+  a.card h3::after{content:" \2192";opacity:.4;
+    transition:opacity .13s ease,margin-left .13s ease}
+  a.card:hover h3::after{opacity:1;margin-left:3px}
+
+  /* One tool is the recommended entry point. Eight equal-weight cards is a
+     choice problem, so The Business Brain gets size and a badge to break the
+     tie for anyone who doesn't know where to start. */
+  a.card.featured{padding:25px 27px;border-left-width:5px;
+    box-shadow:0 4px 20px rgba(15,25,50,.07)}
+  a.card.featured h3{font-size:21px;margin-bottom:8px}
+  a.card.featured p{font-size:15.5px}
+  .badge{display:inline-block;margin:0 0 11px;padding:5px 11px;border-radius:999px;
+    background:var(--accent);color:#fff;font-size:10.5px;font-weight:700;
+    letter-spacing:.13em;text-transform:uppercase}
+  /* the no-gate promise, stated where the decision is actually made */
+  .reassure{margin:0 0 26px;font-size:14px;color:var(--muted)}
+  .reassure b{color:var(--good)}
+
+  /* full-bleed dark band for the newsletter, so the signup keeps the ink
+     ground its phase-in was designed for and breaks up the white page */
+  .band{background:var(--ink);padding:56px 0;color:#fff}
+  .band .inner{text-align:center}
+  .band h2{color:#fff;margin:0 0 10px}
+  .band .lede{color:#9FB4D9;margin:0 auto 26px;max-width:50ch;font-size:16.5px}
+  .band .smallprint{color:#6b7d99;font-size:12.5px;margin:0}
+
+  /* second chance at the tools for anyone who read the argument instead */
+  .backtotools{margin:30px 0 0;text-align:center}
+  .backtotools a{color:var(--accent);font-weight:700;text-decoration:none;font-size:15.5px}
+  .backtotools a:hover{text-decoration:underline}
+
   .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 0}
   .col{border-radius:10px;padding:22px 20px}
   .col.bad{background:var(--bad-tint);border:1px solid var(--border)}
@@ -184,6 +233,11 @@
   footer{background:var(--ink);padding:42px 0;color:#fff}
   footer p{margin:0 0 7px;font-size:14px;line-height:1.55}
   footer .handle{color:var(--accent-lt);font-weight:700;font-size:16px;margin-top:16px;text-decoration:none;display:inline-block}
+  /* last chance at both goals for anyone who read to the bottom */
+  footer .flinks{margin:18px 0 0;font-size:14px}
+  footer .flinks a{color:var(--accent-lt);font-weight:700;text-decoration:none}
+  footer .flinks a:hover{text-decoration:underline}
+  footer .flinks span{color:#4a5a75;margin:0 9px}
 </style>
 </head>
 <body>
@@ -192,7 +246,7 @@
   <div class="inner">
     <a class="brand" href="/">AI With Tom</a>
     <div class="links">
-      <a class="l" href="#tools">Free tools</a>
+      <a class="l lead" href="#tools">Free tools</a>
       <a class="l" href="#about">About</a>
       <a class="l" href="#work">Work with me</a>
     </div>
@@ -202,29 +256,29 @@
 <header>
   <div class="inner">
     <h1>I run two businesses. I build the AI that runs them.</h1>
-    <p class="sub">Everything I work out, I write down and give away. Free tools for business owners who aren't technical and haven't got time to become technical.</p>
+    <p class="sub">Everything I work out, I write down and give away. Eight free tools for business owners who aren't technical and haven't got time to become technical.</p>
 
-    <div class="signup-stage">
-      <canvas class="rain" aria-hidden="true"></canvas>
-      <div class="signup-embed">
-        <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="6562906f-81d9-4ca8-a6a0-018ce065f37b"></script>
-      </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#tools">Browse the eight free tools</a>
+      <a class="btn btn-ghost" href="#newsletter">Or get them by email</a>
     </div>
-    <p class="smallprint">No spam. Unsubscribe whenever.</p>
+    <p class="smallprint">No sign-up, no email, nothing gated. Read any of them right now.</p>
   </div>
 </header>
 
 <div class="wrap">
 
   <section id="tools">
-    <h2>Free tools</h2>
-    <p class="lede">Nothing gated, no email needed to read them. Every one of these I built for my own businesses first.</p>
+    <h2>Eight free tools</h2>
+    <p class="lede">Every one of these I built for my own businesses first. If it didn't work on mine, it isn't here.</p>
+    <p class="reassure"><b>No email, no sign-up, no gate.</b> Click any one and read it — that's the whole thing.</p>
 
     <h3 class="group" style="margin-top:0">Start here</h3>
     <div class="grid">
-      <a class="card" href="business-brain.html">
+      <a class="card featured" href="business-brain.html">
+        <p class="badge">Start with this one</p>
         <h3>The Business Brain</h3>
-        <p>One page that makes AI actually useful for your business. The reason every answer you've had so far felt generic.</p>
+        <p>One page that makes AI actually useful for your business. The reason every answer you've had so far felt generic. Do this first and everything else on this page works better.</p>
         <p class="meta">20 MINUTES · USE IT FOR YEARS</p>
       </a>
     </div>
@@ -277,6 +331,30 @@
     </div>
   </section>
 
+</div>
+
+<!-- The ask sits AFTER the tools on purpose. Asking for an email before
+     delivering anything suppresses both goals: it competes with the tools for
+     the first click, and it converts worse itself because no value has landed
+     yet. Here it catches the people who scrolled all eight without clicking.
+     The dark band also keeps the ink ground the phase-in was built for. -->
+<section id="newsletter" class="band">
+  <div class="inner">
+    <h2>Want the next one when I make it?</h2>
+    <p class="lede">New tools go out by email first — along with whatever broke that week and what it cost me.</p>
+
+    <div class="signup-stage">
+      <canvas class="rain" aria-hidden="true"></canvas>
+      <div class="signup-embed">
+        <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="6562906f-81d9-4ca8-a6a0-018ce065f37b"></script>
+      </div>
+    </div>
+    <p class="smallprint">No spam. Unsubscribe whenever.</p>
+  </div>
+</section>
+
+<div class="wrap">
+
   <section>
     <h2>Most AI advice is written by people who don't run a business</h2>
     <p class="lede">That's the whole difference, and it shows up in everything.</p>
@@ -305,6 +383,8 @@
         </ul>
       </div>
     </div>
+
+    <p class="backtotools"><a href="#tools">Right — show me the tools →</a></p>
   </section>
 
   <section id="about">
@@ -382,6 +462,7 @@
     <p><strong>Made by Tom Burhop.</strong></p>
     <p>I run two businesses and build this stuff for my own use first. If it works for me, I share it.</p>
     <p>Everything here is free and always will be. If something helps, tell me — and if it doesn't, tell me that too.</p>
+    <p class="flinks"><a href="#tools">Read the free tools</a><span>·</span><a href="#newsletter">Get them by email</a></p>
     <a class="handle" href="https://www.instagram.com/ai_with_tom_/" target="_blank" rel="noopener">@ai_with_tom_</a>
   </div>
 </footer>
@@ -413,15 +494,27 @@
     rain();
   }
 
-  // wait for the embed to have real height, then go
+  /* Two gates, both must open. The block now sits below the fold, so firing
+     on load alone would spend the entrance where nobody is looking. */
+  var sized = false, seen = false;
+  function maybe() { if (sized && seen) go(); }
+
   if (window.ResizeObserver) {
     var ro = new ResizeObserver(function () {
-      if (stage.offsetHeight > 40) { ro.disconnect(); go(); }
+      if (stage.offsetHeight > 40) { ro.disconnect(); sized = true; maybe(); }
     });
     ro.observe(stage);
-  }
-  // safety net — never leave the form hidden if the iframe fails
-  setTimeout(go, 2500);
+  } else { sized = true; }
+
+  if (window.IntersectionObserver) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { io.disconnect(); seen = true; maybe(); }
+    }, { threshold: 0.3 });
+    io.observe(stage);
+  } else { seen = true; }
+
+  // safety net — a hidden signup form is worse than a missed animation
+  setTimeout(go, 8000);
 
   function rain() {
     var ctx = canvas.getContext('2d');
