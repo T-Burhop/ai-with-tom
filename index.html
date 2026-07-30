@@ -266,6 +266,21 @@
   footer .flinks a:hover{text-decoration:underline}
   footer .flinks span{color:#4a5a75;margin:0 9px}
 
+  /* Social row. Built as a list so adding a network is one <a>, not a
+     redesign. Each link carries its handle as visible text — on a personal
+     brand the handle is worth reading, and a bare icon makes people guess. */
+  footer .social{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;
+    padding:0;list-style:none}
+  footer .social a{display:inline-flex;align-items:center;gap:8px;
+    padding:9px 14px 9px 12px;border-radius:999px;text-decoration:none;
+    color:#C6D4EA;background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.10);
+    font:600 13px/1 var(--sans);
+    transition:background .14s ease,border-color .14s ease,color .14s ease}
+  footer .social a:hover{color:#fff;background:rgba(47,107,255,.22);
+    border-color:rgba(77,156,255,.55)}
+  footer .social svg{width:17px;height:17px;flex:none}
+
   /* ---- scroll reveals -----------------------------------------------------
      Blocks settle in as they enter view. Card-like things fold down from a
      top hinge; text blocks just rise. Two rules keep this from ever costing a
@@ -552,10 +567,26 @@
 <footer>
   <div class="inner">
     <p><strong>Made by Tom Burhop.</strong></p>
-    <p>I run two businesses and build this stuff for my own use first. If it works for me, I share it.</p>
+    <p>If it works for me, I share it.</p>
     <p>Everything here is free and always will be. If something helps, tell me — and if it doesn't, tell me that too.</p>
     <p class="flinks"><a href="#tools">Read the free tools</a><span>·</span><a href="#newsletter">Get them by email</a></p>
-    <a class="handle" href="https://www.instagram.com/ai_with_tom_/" target="_blank" rel="noopener">@ai_with_tom_</a>
+
+    <!-- Socials. To add one, copy a list item and swap the href, glyph and
+         label. Only accounts that actually exist go here — a dead social link
+         in a footer is worse than an absent one. -->
+    <ul class="social">
+      <li>
+        <a href="https://www.instagram.com/ai_with_tom_/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2"/>
+            <circle cx="12" cy="12" r="4.1"/>
+            <circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>@ai_with_tom_</span>
+        </a>
+      </li>
+    </ul>
   </div>
 </footer>
 
