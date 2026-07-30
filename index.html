@@ -237,7 +237,60 @@
   footer .flinks a{color:var(--accent-lt);font-weight:700;text-decoration:none}
   footer .flinks a:hover{text-decoration:underline}
   footer .flinks span{color:#4a5a75;margin:0 9px}
+
+  /* ---- scroll reveals -----------------------------------------------------
+     Blocks settle in as they enter view. Card-like things fold down from a
+     top hinge; text blocks just rise. Two rules keep this from ever costing a
+     click:
+       1. The hidden state is gated on .reveal-on, set by a small script in the
+          head. No JS, no IntersectionObserver, or reduced motion — the class
+          is never added and everything is simply visible. A 3s failsafe in
+          that script strips it if the observer never initialises, so content
+          can't be stranded invisible.
+       2. The reveal animates the independent `translate` and `rotate`
+          properties, NOT `transform`. That matters: .card already uses
+          transform for its 120ms hover lift, and sharing the property meant
+          the two fought over the cascade and the 620ms reveal timing bled
+          into the hover. Separate properties compose cleanly and never
+          collide, so no cleanup class is needed.
+     Perspective sits on the containers because the `rotate` property has no
+     perspective() function of its own. */
+  .reveal-on .grid,
+  .reveal-on .ladder{perspective:760px}
+  .reveal-on a.card,
+  .reveal-on .rung{opacity:0;translate:0 16px;rotate:x -16deg;
+    transform-origin:50% 0}
+  .reveal-on h3.group,
+  .reveal-on .col,
+  .reveal-on .letter,
+  .reveal-on details{opacity:0;translate:0 18px}
+  /* html. prefix is load-bearing — it lifts this to the same specificity as
+     `.reveal-on a.card` so source order can decide, and this rule wins. */
+  html.reveal-on .rv-in{opacity:1;translate:none;rotate:none;
+    transition:opacity .5s cubic-bezier(.2,.7,.25,1),
+               translate .62s cubic-bezier(.2,.7,.25,1),
+               rotate .62s cubic-bezier(.2,.7,.25,1),
+               /* transition is one property, so this rule replaces the card's
+                  own shorthand outright. Both of its entries have to be
+                  restated here or the hover lift loses its timing. */
+               transform .12s ease,
+               border-left-color .12s ease}
 </style>
+<script>
+/* Arms the scroll reveals before first paint, so nothing flashes visible and
+   then hides. Deliberately bails out rather than opting in when anything is
+   missing — the safe default is "everything visible". */
+(function () {
+  var d = document.documentElement;
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  d.className += (d.className ? ' ' : '') + 'reveal-on';
+  // if the observer script never runs, un-hide everything rather than strand it
+  setTimeout(function () {
+    if (!window.__revealReady) d.className = d.className.replace(/\breveal-on\b/, '');
+  }, 3000);
+})();
+</script>
 </head>
 <body>
 
@@ -462,6 +515,44 @@
 </footer>
 
 <script>
+/* Scroll reveals. Only adds classes — the hidden state lives in CSS behind
+   .reveal-on, set in the head. Stagger applies only inside containers whose
+   children come into view together; a heading that scrolls in on its own
+   shouldn't sit there waiting for a delay that means nothing. */
+(function () {
+  var root = document.documentElement;
+  if (root.className.indexOf('reveal-on') === -1) return;
+  window.__revealReady = true;
+
+  var SEL = 'a.card, .rung, h3.group, .col, .letter, details';
+  var GROUPED = '.grid, .compare, .ladder';
+  var els = Array.prototype.slice.call(document.querySelectorAll(SEL));
+  if (!els.length) { root.className = root.className.replace(/\breveal-on\b/, ''); return; }
+
+  els.forEach(function (el) {
+    var p = el.parentNode;
+    if (p && p.matches && p.matches(GROUPED)) {
+      var sibs = Array.prototype.filter.call(p.children, function (c) {
+        return c.matches && c.matches(SEL);
+      });
+      el.__d = Math.min(sibs.indexOf(el), 5) * 70;
+    } else {
+      el.__d = 0;
+    }
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      io.unobserve(el);
+      setTimeout(function () { el.classList.add('rv-in'); }, el.__d);
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+
+  els.forEach(function (el) { io.observe(el); });
+})();
+
 /* Phase-in for the signup block.
    Two jobs: hold the entrance until Beehiiv's iframe has actually laid out
    (otherwise the animation is spent on an empty box), and draw the binary
