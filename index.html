@@ -52,6 +52,8 @@
   .tv-mark{position:absolute;top:0;left:0;width:46px;height:46px;opacity:.55;
     color:#fff;filter:drop-shadow(0 0 14px currentColor)}
   .tv-mark svg{display:block;width:100%;height:100%}
+  /* three marks in a short hero gets busy on a phone — shrink them there */
+  @media (max-width:600px){.tv-mark{width:34px;height:34px}}
   /* the corner hit everyone waits for */
   .tv-mark.corner{animation:tv-corner .9s ease-out}
   @keyframes tv-corner{
@@ -573,48 +575,76 @@
 
   // white, then the brand blue and amber, then the rest of the CRT set
   var COLOURS = ['#FFFFFF', '#4D9CFF', '#E8952B', '#FF5A5A', '#FFD84D', '#FF7BC8'];
-  var SIZE = 46;
-  var ci = 0, x = 0, y = 0, w = 0, h = 0;
-  var vx = 52, vy = 37;          // px/sec, deliberately not a neat ratio so the
-  var last = 0, raf = 0, on = false;   // path takes a long time to repeat
+
+  /* Three marks, all travelling at the same speed. Each velocity pair has the
+     same magnitude — 52/37, 37/52 and 44/46 all come out at ~63.8 px/sec — so
+     they move together but never trace parallel paths. Colour indexes are
+     spread across the palette so they don't launch as triplets, and each one
+     cycles independently off its own bounces.
+     startX/startY are fractions of the hero, to keep them apart on arrival. */
+  var SPEC = [
+    { vx:  52, vy:  37, ci: 0, sx: 0.16, sy: 0.22 },
+    { vx: -37, vy:  52, ci: 2, sx: 0.68, sy: 0.54 },
+    { vx:  44, vy: -46, ci: 4, sx: 0.42, sy: 0.80 }
+  ];
+
+  var w = 0, h = 0, size = 46, last = 0, raf = 0, on = false;
+
+  // one clone per extra mark, so the SVG in the markup stays the only copy
+  var items = SPEC.map(function (s, i) {
+    var el = mark;
+    if (i > 0) {
+      el = mark.cloneNode(true);
+      el.removeAttribute('id');
+      wrap.appendChild(el);
+    }
+    return { el: el, vx: s.vx, vy: s.vy, ci: s.ci, sx: s.sx, sy: s.sy, x: 0, y: 0 };
+  });
 
   function measure() {
     var r = host.getBoundingClientRect();
     w = r.width; h = r.height;
-    x = Math.max(0, Math.min(x, w - SIZE));
-    y = Math.max(0, Math.min(y, h - SIZE));
+    size = mark.offsetWidth || 46;   // CSS owns the size; it shrinks on mobile
+    items.forEach(function (it) {
+      it.x = Math.max(0, Math.min(it.x, w - size));
+      it.y = Math.max(0, Math.min(it.y, h - size));
+    });
   }
 
-  function nextColour() {
-    ci = (ci + 1) % COLOURS.length;
-    mark.style.color = COLOURS[ci];
-  }
-
-  function corner() {
-    mark.classList.remove('corner');
-    void mark.offsetWidth;
-    mark.classList.add('corner');
+  function paint(it) {
+    it.el.style.transform =
+      'translate3d(' + it.x.toFixed(1) + 'px,' + it.y.toFixed(1) + 'px,0)';
   }
 
   function frame(t) {
     if (!on) return;
     if (!last) last = t;
     var dt = Math.min((t - last) / 1000, 0.05);   // clamp so a stalled tab
-    last = t;                                      // cannot teleport the mark
+    last = t;                                      // cannot teleport a mark
 
-    x += vx * dt;
-    y += vy * dt;
+    items.forEach(function (it) {
+      it.x += it.vx * dt;
+      it.y += it.vy * dt;
 
-    var hitX = false, hitY = false;
-    if (x <= 0)             { x = 0;        vx = Math.abs(vx);  hitX = true; }
-    else if (x >= w - SIZE) { x = w - SIZE; vx = -Math.abs(vx); hitX = true; }
-    if (y <= 0)             { y = 0;        vy = Math.abs(vy);  hitY = true; }
-    else if (y >= h - SIZE) { y = h - SIZE; vy = -Math.abs(vy); hitY = true; }
+      var hitX = false, hitY = false;
+      if (it.x <= 0)             { it.x = 0;        it.vx = Math.abs(it.vx);  hitX = true; }
+      else if (it.x >= w - size) { it.x = w - size; it.vx = -Math.abs(it.vx); hitX = true; }
+      if (it.y <= 0)             { it.y = 0;        it.vy = Math.abs(it.vy);  hitY = true; }
+      else if (it.y >= h - size) { it.y = h - size; it.vy = -Math.abs(it.vy); hitY = true; }
 
-    if (hitX || hitY) nextColour();
-    if (hitX && hitY) corner();
+      if (hitX || hitY) {
+        it.ci = (it.ci + 1) % COLOURS.length;
+        it.el.style.color = COLOURS[it.ci];
+      }
+      if (hitX && hitY) {
+        it.el.classList.remove('corner');
+        void it.el.offsetWidth;
+        it.el.classList.add('corner');
+      }
 
-    mark.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+      paint(it);
+    });
+
     raf = requestAnimationFrame(frame);
   }
 
@@ -622,10 +652,12 @@
   function stop()  { on = false; cancelAnimationFrame(raf); }
 
   measure();
-  x = Math.random() * Math.max(1, w - SIZE);
-  y = Math.random() * Math.max(1, h - SIZE);
-  mark.style.color = COLOURS[0];
-  mark.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+  items.forEach(function (it) {
+    it.x = it.sx * Math.max(1, w - size);
+    it.y = it.sy * Math.max(1, h - size);
+    it.el.style.color = COLOURS[it.ci];
+    paint(it);
+  });
 
   window.addEventListener('resize', measure);
   document.addEventListener('visibilitychange', function () {
