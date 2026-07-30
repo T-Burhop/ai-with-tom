@@ -17,23 +17,119 @@
     --bad:#f08b8b;--bad-tint:#2b1717;--good:#5fc98c;--good-tint:#152f1e}}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:780px;margin:0 auto;padding:0 20px}
-  .inner{max-width:780px;margin:0 auto}
+  /* One column, one content edge. Both boxes are 820 wide with 20px of padding,
+     so everything inside them lands on the same 780px measure — hero, sections
+     and footer included. Change these two together or they drift apart again. */
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px}
+  .inner{max-width:820px;margin:0 auto;padding:0 20px}
 
-  nav{background:var(--ink);padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+  nav{background:var(--ink);padding:16px 0;border-bottom:1px solid rgba(255,255,255,.08)}
   nav .inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
   nav .brand{color:#fff;font-weight:700;font-size:15px;letter-spacing:-.01em;text-decoration:none}
   nav .links{display:flex;gap:18px}
   nav a.l{color:#9FB4D9;text-decoration:none;font-size:13.5px;font-weight:600}
   nav a.l:hover{color:var(--accent-lt)}
 
-  header{background:var(--ink);padding:64px 20px 60px}
-  .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-lt);font-weight:700;margin:0 0 18px}
-  h1{font-size:clamp(32px,7vw,46px);line-height:1.08;margin:0 0 18px;color:#fff;letter-spacing:-.025em}
-  .sub{color:#9FB4D9;font-size:18px;margin:0 0 26px;line-height:1.5;max-width:600px}
-  .signup-embed{max-width:520px;margin:0 0 12px;background:#fff;border-radius:12px;
-    overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.35);line-height:0}
+  /* Hero is the one centred block. Everything below it stays left-aligned —
+     centred body copy is hard to read once it runs past a couple of lines. */
+  header{background:var(--ink);padding:64px 0 60px;text-align:center}
+  /* balance stops the centred headline dropping a one-word orphan line */
+  h1{font-size:clamp(32px,7vw,46px);line-height:1.08;margin:0 0 18px;color:#fff;letter-spacing:-.025em;
+    max-width:680px;margin-left:auto;margin-right:auto;text-wrap:balance}
+  .sub{color:#9FB4D9;font-size:18px;margin:0 auto 26px;line-height:1.5;max-width:600px;text-wrap:pretty}
+  /* No background or shadow here on purpose. Beehiiv's own container is
+     transparent, so with this wrapper bare the title and subtitle sit straight
+     on the hero and only their input pill reads as a control — no card seam.
+     Depends on the Beehiiv theme having a light title/subtitle; if those ever
+     go dark again this block becomes unreadable.
+
+     430px is deliberate. Their form is a fixed 400px block pinned left inside
+     14px container padding: 400 + 28 = 428. Wider and it sits off-centre with
+     dead space on the right; below ~410 their form stacks the button under the
+     input. Re-measure if form_width or container_padding change their end. */
+  /* Phase-in entrance: the block materialises top-down rather than snapping
+     about. Three things run on one clock so it reads as a single event —
+     a mask that wipes the block into existence, a chromatic split that
+     converges to zero as it "focuses", and a rain of hairlines that burns off.
+     Smooth easing throughout; the old hard-cut version read as a fault, not
+     an arrival. Fires once, 350ms in, after the hero has painted.
+
+     The mask is left applied at rest, parked on its solid region — harmless,
+     and cheaper than tearing it down on animationend. */
+  /* Two layers on purpose. The stage carries the atmosphere (binary rain,
+     bloom) and is never blurred; the embed inside it carries the phase itself.
+     Keeping them apart matters — anything living inside the blurred element
+     gets wiped out by the blur.
+
+     Nothing here travels and nothing unrolls. An earlier version wiped the
+     block in top-down behind a mask, which read as a dropdown menu opening,
+     and translated it upward, which read as a slide. Both are gone: the block
+     resolves in place and the only movement is a 1.4% scale settle.
+
+     The animation is armed by JS and fires on .ready — see the phase-in
+     script at the end of the page for why. */
+  /* min-height reserves the iframe's space before it loads. Without this the
+     embed is 0px tall until Beehiiv responds, then snaps to full height and
+     shoves the smallprint down — the hero visibly jumps on load, which is the
+     "drop" you see, not the animation.
+     Measured: 163px inline. Their form stacks the button under the input and
+     grows to 187px once the stage drops below ~410px — confirmed inline at
+     412px, stacked at 406px. Stage width is min(430, viewport - 40), so the
+     switch lands around a 450px viewport. No common device sits in the 6px
+     band where it's ambiguous.
+     Re-measure if the Beehiiv theme's fields, gaps or padding change. */
+  .signup-stage{position:relative;max-width:430px;margin:0 auto 12px;
+    min-height:163px}
+  @media (max-width:449px){.signup-stage{min-height:187px}}
+  .signup-embed{position:relative;z-index:1;line-height:0}
   .signup-embed iframe{max-width:100%!important;display:block;border:0}
+
+  .signup-stage.armed .signup-embed{opacity:0}
+  .signup-stage.ready .signup-embed{
+    animation:phase-in 1.5s cubic-bezier(.2,.7,.25,1) both}
+
+  /* Four stops, not nine. The old version hit six discrete offsets and the
+     interpolator had almost nothing to do between them, which is what made it
+     feel mechanical. Fewer stops, further apart, lets the curve do the work. */
+  @keyframes phase-in{
+    0%  {opacity:0;transform:scale(.986);
+         filter:blur(9px) drop-shadow(-18px 0 0 rgba(77,156,255,.55))
+                          drop-shadow(18px 0 0 rgba(232,149,43,.45))}
+    35% {opacity:.72;
+         filter:blur(4.4px) drop-shadow(-9px 0 0 rgba(77,156,255,.48))
+                            drop-shadow(9px 0 0 rgba(232,149,43,.4))}
+    65% {opacity:.94;transform:scale(.996);
+         filter:blur(1.8px) drop-shadow(-4px 0 0 rgba(77,156,255,.34))
+                            drop-shadow(4px 0 0 rgba(232,149,43,.28))}
+    100%{opacity:1;transform:none;filter:none}
+  }
+
+  /* The binary rain canvas — drawn in JS, see the script at the end.
+     Deliberately no `inset` here: canvas is a replaced element, so with
+     width:auto it takes its intrinsic (attribute) size and ignores the
+     right/bottom insets entirely. The script sets an explicit pixel size. */
+  .signup-stage .rain{position:absolute;left:-8px;top:-12px;z-index:2;
+    pointer-events:none;opacity:0;transition:opacity .2s linear}
+  .signup-stage.ready .rain{opacity:1}
+
+  /* soft bloom that lifts as it arrives, so the block feels lit from within
+     for a moment rather than simply appearing */
+  .signup-stage::after{content:"";position:absolute;inset:-16px;z-index:0;
+    pointer-events:none;border-radius:20px;opacity:0;
+    background:radial-gradient(62% 72% at 50% 45%,rgba(77,156,255,.32),transparent 70%)}
+  .signup-stage.ready::after{animation:phase-bloom 1.5s ease-out both}
+  @keyframes phase-bloom{
+    0%  {opacity:0}
+    36% {opacity:1}
+    100%{opacity:0}
+  }
+
+  /* motion off: resolve in place, no rain, no bloom */
+  @media (prefers-reduced-motion:reduce){
+    .signup-stage.ready .signup-embed{animation:signup-fade .45s ease-out both}
+    .signup-stage .rain,.signup-stage::after{display:none}
+  }
+  @keyframes signup-fade{from{opacity:0}to{opacity:1}}
   .smallprint{color:#6b7d99;font-size:12.5px;margin:0}
 
   h2{font-size:clamp(24px,4.5vw,30px);margin:0 0 10px;letter-spacing:-.015em;line-height:1.2}
@@ -85,7 +181,7 @@
   .cta p{margin:0 0 9px;font-size:15.5px}.cta p:last-child{margin:0}
   .cta a{color:var(--accent);font-weight:700}
 
-  footer{background:var(--ink);padding:42px 20px;color:#fff}
+  footer{background:var(--ink);padding:42px 0;color:#fff}
   footer p{margin:0 0 7px;font-size:14px;line-height:1.55}
   footer .handle{color:var(--accent-lt);font-weight:700;font-size:16px;margin-top:16px;text-decoration:none;display:inline-block}
 </style>
@@ -105,14 +201,16 @@
 
 <header>
   <div class="inner">
-    <p class="eyebrow">AI With Tom</p>
     <h1>I run two businesses. I build the AI that runs them.</h1>
     <p class="sub">Everything I work out, I write down and give away. Free tools for business owners who aren't technical and haven't got time to become technical.</p>
 
-    <div class="signup-embed">
-      <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="6562906f-81d9-4ca8-a6a0-018ce065f37b"></script>
+    <div class="signup-stage">
+      <canvas class="rain" aria-hidden="true"></canvas>
+      <div class="signup-embed">
+        <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="6562906f-81d9-4ca8-a6a0-018ce065f37b"></script>
+      </div>
     </div>
-    <p class="smallprint">One email when there's something genuinely worth sending. No spam, unsubscribe whenever.</p>
+    <p class="smallprint">No spam. Unsubscribe whenever.</p>
   </div>
 </header>
 
@@ -287,6 +385,116 @@
     <a class="handle" href="https://www.instagram.com/ai_with_tom_/" target="_blank" rel="noopener">@ai_with_tom_</a>
   </div>
 </footer>
+
+<script>
+/* Phase-in for the signup block.
+   Two jobs: hold the entrance until Beehiiv's iframe has actually laid out
+   (otherwise the animation is spent on an empty box), and draw the binary
+   rain over the top while it resolves.
+   If this script never runs the form is simply visible and static — the
+   hidden state is only ever applied from in here. */
+(function () {
+  var stage = document.querySelector('.signup-stage');
+  if (!stage) return;
+
+  var canvas  = stage.querySelector('.rain');
+  var reduced = window.matchMedia &&
+                matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  stage.classList.add('armed');
+
+  var fired = false;
+  function go() {
+    if (fired) return;
+    fired = true;
+    stage.classList.remove('armed');
+    stage.classList.add('ready');
+    if (reduced || !canvas || !canvas.getContext) { if (canvas) canvas.remove(); return; }
+    rain();
+  }
+
+  // wait for the embed to have real height, then go
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(function () {
+      if (stage.offsetHeight > 40) { ro.disconnect(); go(); }
+    });
+    ro.observe(stage);
+  }
+  // safety net — never leave the form hidden if the iframe fails
+  setTimeout(go, 2500);
+
+  function rain() {
+    var ctx = canvas.getContext('2d');
+    // size off the STAGE, not the canvas — the canvas has no reliable box of
+    // its own until we give it one (see the .rain comment in the stylesheet)
+    var box = stage.getBoundingClientRect();
+    var W = Math.round(box.width + 16), H = Math.round(box.height + 24);
+    if (!W || !H) { canvas.remove(); return; }
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.style.width  = W + 'px';
+    canvas.style.height = H + 'px';
+    canvas.width  = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.font = '700 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    ctx.textBaseline = 'top';
+
+    var CW = 10, CH = 15;
+    var cols = Math.ceil(W / CW), rows = Math.ceil(H / CH);
+    var bits = new Uint8Array(cols * rows);
+    var colOff = new Float32Array(cols);   // columns burn off at staggered times
+    var rowFade = new Float32Array(rows);  // soft vertical haze, not a slab
+    var i;
+
+    for (i = 0; i < bits.length; i++) bits[i] = Math.random() < 0.5 ? 0 : 1;
+    for (i = 0; i < cols; i++) colOff[i] = Math.random() * 0.34;
+    for (i = 0; i < rows; i++) rowFade[i] = 0.3 + 0.7 * Math.sin(Math.PI * (i + 0.5) / rows);
+
+    var DUR = 1250, start = null, lastFlip = 0, lastDraw = 0;
+
+    function frame(now) {
+      if (start === null) start = now;
+      var t = (now - start) / DUR;
+      if (t >= 1) { canvas.remove(); return; }
+      requestAnimationFrame(frame);
+
+      if (now - lastDraw < 32) return;     // ~30fps: cheaper, and reads right
+      lastDraw = now;
+
+      // the scramble — flip a slice of the grid between 0 and 1
+      if (now - lastFlip > 55) {
+        lastFlip = now;
+        var flips = (bits.length * 0.16) | 0;
+        for (var k = 0; k < flips; k++) {
+          var idx = (Math.random() * bits.length) | 0;
+          bits[idx] = bits[idx] ? 0 : 1;
+        }
+      }
+
+      ctx.clearRect(0, 0, W, H);
+      var ramp = t < 0.07 ? t / 0.07 : 1;
+
+      for (var c = 0; c < cols; c++) {
+        var ct = (t - colOff[c]) / (1 - colOff[c]);
+        var ca = ct <= 0 ? 1 : 1 - ct;
+        if (ca <= 0.01) continue;
+        ca *= ramp;
+        var x = c * CW;
+        for (var r = 0; r < rows; r++) {
+          var a = ca * rowFade[r] * 0.62;   /* keep the form readable through it */
+          if (a <= 0.03) continue;
+          ctx.fillStyle = Math.random() < 0.014
+            ? 'rgba(228,241,255,' + Math.min(1, a * 1.7).toFixed(3) + ')'
+            : 'rgba(77,156,255,' + a.toFixed(3) + ')';
+          ctx.fillText(bits[c * rows + r] ? '1' : '0', x, r * CH);
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
 
 </body>
 </html>
