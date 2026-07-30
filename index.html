@@ -211,12 +211,11 @@
   .sig{font-weight:700;color:var(--accent)}
 
   .ladder{display:grid;gap:12px;margin-top:22px}
-  .rung{border:1px solid var(--border);border-radius:10px;padding:20px 22px;background:var(--surface)}
+  .rung{border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:10px;padding:20px 22px;background:var(--surface)}
   .rung .tag{font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--accent);margin:0 0 7px}
   .rung h4{margin:0 0 6px;font-size:17px}
   .rung p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.5}
-  .rung.now{border-left:4px solid var(--accent)}
-  .rung.soon{opacity:.72}
 
   details{border-bottom:1px solid var(--border);padding:15px 0}
   details summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none}
@@ -402,24 +401,19 @@
   </section>
 
   <section id="work">
-    <h2>Where this goes</h2>
-    <p class="lede">Being straight with you about what this is and what it becomes.</p>
+    <h2>What I offer</h2>
+    <p class="lede">Two things, and one of them is free.</p>
 
     <div class="ladder">
-      <div class="rung now">
-        <p class="tag">Available now · free</p>
+      <div class="rung">
+        <p class="tag">Free</p>
         <h4>The tools above, and the emails</h4>
         <p>Everything I've worked out, written down properly. No gate, no catch. This is most of what I know and it'll stay free.</p>
       </div>
-      <div class="rung now">
-        <p class="tag">Available now · paid</p>
+      <div class="rung">
+        <p class="tag">Paid</p>
         <h4>I'll build it with you</h4>
         <p>If you've read the tools, tried it, and you're stuck — I take on a small number of businesses to build the thing properly. Usually agencies and solo founders drowning in admin. Cardiff and South Wales in person, anywhere else over a call.</p>
-      </div>
-      <div class="rung soon">
-        <p class="tag">Later</p>
-        <h4>A proper course</h4>
-        <p>Six weeks, taking you from "I use ChatGPT sometimes" to running your own AI setup that improves itself. It'll happen when I've built enough of these for other people to know exactly what to teach — not before.</p>
       </div>
     </div>
 
