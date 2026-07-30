@@ -33,7 +33,33 @@
 
   /* Hero is the one centred block. Everything below it stays left-aligned —
      centred body copy is hard to read once it runs past a couple of lines. */
-  header{background:var(--ink);padding:64px 0 60px;text-align:center}
+  header{background:var(--ink);padding:64px 0 60px;text-align:center;
+    position:relative;overflow:hidden}
+  header .inner{position:relative;z-index:1}   /* copy sits above the screensaver */
+
+  /* ---- CRT screensaver ----------------------------------------------------
+     The old DVD-player idle bounce: a mark drifting round the black band,
+     taking a new colour off every wall it hits. Purely decorative, so it is
+     aria-hidden and pointer-events:none — it must never sit between someone
+     and the button. Kept at 55% opacity for the same reason: it reads as
+     atmosphere behind the headline rather than competing with it. */
+  .tv{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  /* faint scanlines — the CRT half of the idea. Very low contrast on purpose;
+     anything stronger starts to fight the hero copy for attention. */
+  .tv::after{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(180deg,
+      rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
+  .tv-mark{position:absolute;top:0;left:0;width:46px;height:46px;opacity:.55;
+    color:#fff;filter:drop-shadow(0 0 14px currentColor)}
+  .tv-mark svg{display:block;width:100%;height:100%}
+  /* the corner hit everyone waits for */
+  .tv-mark.corner{animation:tv-corner .9s ease-out}
+  @keyframes tv-corner{
+    0%  {filter:drop-shadow(0 0 14px currentColor)}
+    16% {filter:drop-shadow(0 0 40px currentColor) drop-shadow(0 0 78px currentColor)}
+    100%{filter:drop-shadow(0 0 14px currentColor)}
+  }
+  @media (prefers-reduced-motion:reduce){.tv{display:none}}
   /* balance stops the centred headline dropping a one-word orphan line */
   h1{font-size:clamp(32px,7vw,46px);line-height:1.08;margin:0 0 18px;color:#fff;letter-spacing:-.025em;
     max-width:680px;margin-left:auto;margin-right:auto;text-wrap:balance}
@@ -306,6 +332,23 @@
 </nav>
 
 <header>
+  <!-- Decorative only. SWAP THE <svg> BELOW to change the bouncing mark —
+       nothing else depends on what it is, only on the 46px box. -->
+  <div class="tv" aria-hidden="true">
+    <div class="tv-mark" id="tvMark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+           stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="2.2" r="1.2" fill="currentColor" stroke="none"/>
+        <path d="M12 3.4v2.4"/>
+        <rect x="3.4" y="5.8" width="17.2" height="13.4" rx="4.2"/>
+        <circle cx="8.9" cy="12.3" r="1.5" fill="currentColor" stroke="none"/>
+        <circle cx="15.1" cy="12.3" r="1.5" fill="currentColor" stroke="none"/>
+        <path d="M9.5 16.1h5"/>
+        <path d="M1.5 10.9v3.4M22.5 10.9v3.4"/>
+      </svg>
+    </div>
+  </div>
+
   <div class="inner">
     <h1>I run two businesses. I build the AI that runs them.</h1>
     <p class="sub">Everything I work out, I write down and give away. Eight free tools for business owners who aren't technical and haven't got time to become technical.</p>
@@ -515,6 +558,89 @@
 </footer>
 
 <script>
+/* CRT screensaver — the DVD idle bounce in the hero.
+   Runs on rAF but only while the hero is actually on screen; an animation
+   burning battery behind the fold for the whole visit is pure waste. */
+(function () {
+  var host = document.querySelector('header');
+  var wrap = document.querySelector('.tv');
+  var mark = document.getElementById('tvMark');
+  if (!host || !wrap || !mark) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    wrap.remove();
+    return;
+  }
+
+  // white, then the brand blue and amber, then the rest of the CRT set
+  var COLOURS = ['#FFFFFF', '#4D9CFF', '#E8952B', '#FF5A5A', '#FFD84D', '#FF7BC8'];
+  var SIZE = 46;
+  var ci = 0, x = 0, y = 0, w = 0, h = 0;
+  var vx = 52, vy = 37;          // px/sec, deliberately not a neat ratio so the
+  var last = 0, raf = 0, on = false;   // path takes a long time to repeat
+
+  function measure() {
+    var r = host.getBoundingClientRect();
+    w = r.width; h = r.height;
+    x = Math.max(0, Math.min(x, w - SIZE));
+    y = Math.max(0, Math.min(y, h - SIZE));
+  }
+
+  function nextColour() {
+    ci = (ci + 1) % COLOURS.length;
+    mark.style.color = COLOURS[ci];
+  }
+
+  function corner() {
+    mark.classList.remove('corner');
+    void mark.offsetWidth;
+    mark.classList.add('corner');
+  }
+
+  function frame(t) {
+    if (!on) return;
+    if (!last) last = t;
+    var dt = Math.min((t - last) / 1000, 0.05);   // clamp so a stalled tab
+    last = t;                                      // cannot teleport the mark
+
+    x += vx * dt;
+    y += vy * dt;
+
+    var hitX = false, hitY = false;
+    if (x <= 0)             { x = 0;        vx = Math.abs(vx);  hitX = true; }
+    else if (x >= w - SIZE) { x = w - SIZE; vx = -Math.abs(vx); hitX = true; }
+    if (y <= 0)             { y = 0;        vy = Math.abs(vy);  hitY = true; }
+    else if (y >= h - SIZE) { y = h - SIZE; vy = -Math.abs(vy); hitY = true; }
+
+    if (hitX || hitY) nextColour();
+    if (hitX && hitY) corner();
+
+    mark.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+    raf = requestAnimationFrame(frame);
+  }
+
+  function start() { if (!on) { on = true; last = 0; raf = requestAnimationFrame(frame); } }
+  function stop()  { on = false; cancelAnimationFrame(raf); }
+
+  measure();
+  x = Math.random() * Math.max(1, w - SIZE);
+  y = Math.random() * Math.max(1, h - SIZE);
+  mark.style.color = COLOURS[0];
+  mark.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+
+  window.addEventListener('resize', measure);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stop(); else start();
+  });
+
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) start(); else stop();
+    }).observe(host);
+  } else {
+    start();
+  }
+})();
+
 /* Scroll reveals. Only adds classes — the hidden state lives in CSS behind
    .reveal-on, set in the head. Stagger applies only inside containers whose
    children come into view together; a heading that scrolls in on its own
