@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI With Tom — Practical AI for business owners</title>
-<meta name="description" content="Free tools that make AI actually useful for your business. Written by someone who builds this stuff for his own businesses first.">
+<title>AI With Tom — Websites, AI consulting and automation for small businesses</title>
+<meta name="description" content="Websites from £450, a half-day AI plan for £500, or the whole system built for you. Prices on the page. Plus nine free tools, no sign-up.">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -261,6 +261,32 @@
   .rung h4{margin:0 0 6px;font-size:17px}
   .rung p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.5}
 
+  /* ---- services -----------------------------------------------------------
+     The three revenue streams, promoted above the tools on 2026-08-15. They
+     deliberately reuse .ladder/.rung rather than getting classes of their own:
+     the reveal observer selects `.rung` by name, so a fresh class would have
+     been skipped by it and these three would have been the only blocks on the
+     page that never animated in.
+
+     Three columns only from 820px — that's the content measure, and below it
+     260px-wide cards start breaking the price lines onto three rows. */
+  @media (min-width:820px){.ladder.svc{grid-template-columns:repeat(3,1fr)}}
+  .rung.svc{display:flex;flex-direction:column;padding:24px 23px 22px}
+  .rung.svc h4{font-size:18px;margin-bottom:10px;letter-spacing:-.01em}
+  .rung.svc .price{margin:0 0 13px;font-size:16px;font-weight:700;
+    color:var(--text);letter-spacing:-.012em;line-height:1.35}
+  /* the qualifier under the number — "plus £30 a month", "then ~£200/mo".
+     Kept visually quieter so the headline figure is the thing that lands. */
+  .rung.svc .price span{display:block;margin-top:3px;font-size:13px;
+    font-weight:600;color:var(--muted);letter-spacing:0}
+  .rung.svc ul{margin:13px 0 0;padding-left:17px}
+  .rung.svc li{margin:0 0 6px;font-size:13.5px;color:var(--muted);line-height:1.45}
+  .rung.svc li:last-child{margin-bottom:0}
+  /* `auto` on the top margin pushes this to the foot of the card, so three
+     cards of unequal copy still line their last line up with each other. */
+  .rung.svc .who{margin:auto 0 0;padding-top:16px;font-size:12.5px;
+    color:var(--muted);font-style:italic}
+
   details{border-bottom:1px solid var(--border);padding:15px 0}
   details summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none}
   details summary::-webkit-details-marker{display:none}
@@ -360,9 +386,9 @@
   <div class="inner">
     <a class="brand" href="/">AI With Tom</a>
     <div class="links">
-      <a class="l lead" href="#tools">Free tools</a>
+      <a class="l lead" href="#services">What I do</a>
+      <a class="l" href="#tools">Free tools</a>
       <a class="l" href="#about">About</a>
-      <a class="l" href="#work">Work with me</a>
     </div>
   </div>
 </nav>
@@ -387,21 +413,92 @@
 
   <div class="inner">
     <h1>I run two businesses. I build the AI that runs them.</h1>
-    <p class="sub">Everything I work out, I write down and give away. Nine free tools for business owners who aren't technical and haven't got time to become technical.</p>
+    <p class="sub">Websites, a straight answer about where AI fits, or the whole thing built for you. For business owners who aren't technical and haven't got time to become technical.</p>
 
     <div class="hero-cta">
-      <a class="btn btn-primary" href="#tools">Browse the nine free tools</a>
-      <a class="btn btn-ghost" href="#newsletter">Or get them by email</a>
+      <a class="btn btn-primary" href="#services">See what I do</a>
+      <a class="btn btn-ghost" href="#tools">Or start with the nine free tools</a>
     </div>
-    <p class="smallprint">No sign-up, no email, nothing gated. Read any of them right now.</p>
+    <p class="smallprint">Prices are on the page. The tools are free, ungated, and yours whether you ever hire me or not.</p>
   </div>
 </header>
 
 <div class="wrap">
 
+  <!-- Three services, promoted above the tools on 2026-08-15. This reverses
+       the 2026-07-30 structure, where the free tools were the primary goal and
+       the paid work was one paragraph near the bottom. The tools didn't go
+       anywhere — they moved below and now do a different job, which is to
+       prove the thinking before anyone is asked for money.
+
+       Ordered by price on purpose. Ascending cost is the honest tie-breaker
+       between three otherwise equal-weight options: nothing here has sold yet,
+       so a "most popular" badge would be a claim rather than a fact. -->
+  <section id="services">
+    <h2>Three ways I can help</h2>
+    <p class="lede">Same thinking as the free tools below. This is for when you'd rather it was just done.</p>
+    <p class="reassure"><b>Prices are on this page.</b> No discovery call needed to find out what something costs.</p>
+
+    <div class="ladder svc">
+      <div class="rung svc">
+        <p class="tag">Websites</p>
+        <h4>A site, built and looked after</h4>
+        <p class="price">From £450
+          <span>plus £30 a month</span>
+        </p>
+        <p>Most small businesses either have no website or one they can't change. I build the site, put it live, and then it stays looked after — which is the bit that usually falls over.</p>
+        <ul>
+          <li>Written, designed and live, start to finish</li>
+          <li>Loads fast on a phone on bad signal</li>
+          <li>Hosting, the certificate and the small changes</li>
+          <li>You own the domain, not me</li>
+        </ul>
+        <p class="who">Cafés, barbers, salons, trades.</p>
+      </div>
+
+      <div class="rung svc">
+        <p class="tag">AI consulting</p>
+        <h4>Half a day, and a plan you can act on</h4>
+        <p class="price">£500
+          <span>half a day, plan written up after</span>
+        </p>
+        <p>I go through how the business actually runs, find where the time is going, and tell you straight what's worth automating and what isn't. You get a written plan and you do it yourself.</p>
+        <ul>
+          <li>In person around Cardiff, or over a call</li>
+          <li>Written up properly afterwards, not scribbled notes</li>
+          <li>Says what to leave alone, not just what to change</li>
+          <li>No obligation to have me build any of it</li>
+        </ul>
+        <p class="who">Owners who'd rather do it themselves.</p>
+      </div>
+
+      <div class="rung svc">
+        <p class="tag">Build for you</p>
+        <h4>I set the whole thing up</h4>
+        <p class="price">£3,000 – £8,000
+          <span>then around £200/month if you want me on hand</span>
+        </p>
+        <p>The done-for-you version. I come in and build the system the business runs on — the context it needs, the tools wired up, the repeatable jobs and the things that run on a schedule.</p>
+        <ul>
+          <li>Built on site, not handed over as a document</li>
+          <li>Scoped and priced per business, up front</li>
+          <li>Your team trained on it before I leave</li>
+          <li>A month of me on the end of the phone after</li>
+        </ul>
+        <p class="who">Agencies and solo founders buried in admin.</p>
+      </div>
+    </div>
+
+    <div class="cta">
+      <p><strong>Not sure which one you need?</strong></p>
+      <p>Message me on Instagram — <a href="https://www.instagram.com/ai_with_tom_/" target="_blank" rel="noopener">@ai_with_tom_</a>. Tell me what's eating your week and I'll tell you honestly whether it's a twenty-minute fix you can do yourself or something worth paying for.</p>
+      <p>Genuinely — most of the time it's the first one, and I'll say so.</p>
+    </div>
+  </section>
+
   <section id="tools">
     <h2>Nine free tools</h2>
-    <p class="lede">Every one of these I built for my own businesses first. If it didn't work on mine, it isn't here.</p>
+    <p class="lede">Before you pay me anything, here's most of what I know. Every one of these I built for my own businesses first — if it didn't work on mine, it isn't here.</p>
     <p class="reassure"><b>No email, no sign-up, no gate.</b> Click any one and read it — that's the whole thing.</p>
 
     <h3 class="group" style="margin-top:0">Start here</h3>
@@ -535,30 +632,14 @@
       <p>Everything I work out, I write down. Then I put it here, free.</p>
       <p class="sig">Tom</p>
     </div>
-  </section>
 
-  <section id="work">
-    <h2>What I offer</h2>
-    <p class="lede">Two things, and one of them is free.</p>
-
-    <div class="ladder">
-      <div class="rung">
-        <p class="tag">Free</p>
-        <h4>The tools above, and the emails</h4>
-        <p>Everything I've worked out, written down properly. No gate, no catch. This is most of what I know and it'll stay free.</p>
-      </div>
-      <div class="rung">
-        <p class="tag">Paid</p>
-        <h4>I'll build it with you</h4>
-        <p>If you've read the tools, tried it, and you're stuck — I take on a small number of businesses to build the thing properly. Usually agencies and solo founders drowning in admin. Cardiff and South Wales in person, anywhere else over a call.</p>
-      </div>
-    </div>
-
-    <div class="cta">
-      <p><strong>Want a hand with something?</strong></p>
-      <p>Message me on Instagram — <a href="https://www.instagram.com/ai_with_tom_/" target="_blank" rel="noopener">@ai_with_tom_</a>. Tell me what's eating your week and I'll tell you honestly whether it's a twenty-minute fix you can do yourself or something worth paying for.</p>
-      <p>Genuinely — most of the time it's the first one, and I'll say so.</p>
-    </div>
+    <!-- The old "What I offer" ladder used to sit below here as its own
+         section. It was retired on 2026-08-15 when the three services moved
+         above the tools — the Free/Paid pair said the same thing a second
+         time, and the Instagram CTA box now lives with the services it
+         belongs to. What's left is one line back up the page for anyone who
+         read the letter and is only now wondering what this costs. -->
+    <p class="backtotools"><a href="#services">What working together looks like →</a></p>
   </section>
 
   <section>
@@ -569,8 +650,16 @@
       <p>No. That's the entire point. Everything here works in ChatGPT, Claude or whatever you already use — copy, paste, done. If you can send an email you can use all of it. Nothing needs an app, a subscription or a terminal.</p>
     </details>
     <details>
-      <summary>Is this actually free, or free-until-the-good-bit?</summary>
-      <p>Actually free. Every tool is complete — nothing important is held back for a paid version. I'd rather you get the thing working and remember who gave it to you than half-work and feel sold to.</p>
+      <summary>Are the tools actually free, or free-until-the-good-bit?</summary>
+      <p>Actually free. Every tool is complete — nothing is held back to push you toward the paid work. I sell three things and they're all listed above with prices on; the tools aren't a trailer for them. I'd rather you get the thing working and remember who gave it to you than half-work and feel sold to.</p>
+    </details>
+    <details>
+      <summary>How does it work if I want one of the three?</summary>
+      <p>Message me and tell me what's going on. If it's a website I'll usually show you a rough version of your own site before you've paid me anything. If it's the consulting or a build, we'll have a conversation first so I can tell you whether it's worth the money — and I'll say if it isn't. Nothing starts until we've both agreed the price in writing.</p>
+    </details>
+    <details>
+      <summary>Why are your prices on the page when nobody else's are?</summary>
+      <p>Because "get in touch for a quote" wastes your time and mine. You should be able to work out in ten seconds whether I'm in your range. The website and consulting numbers are what they are; the build is a range because a two-person business and a twenty-person one are genuinely different jobs, and I'd rather scope it than pick a number now and pad it later.</p>
     </details>
     <details>
       <summary>What'll you email me?</summary>
@@ -593,7 +682,7 @@
     <p><strong>Made by Tom Burhop.</strong></p>
     <p>If it works for me, I share it.</p>
     <p>Everything here is free and always will be. If something helps, tell me — and if it doesn't, tell me that too.</p>
-    <p class="flinks"><a href="#tools">Read the free tools</a><span>·</span><a href="#newsletter">Get them by email</a></p>
+    <p class="flinks"><a href="#services">What I do</a><span>·</span><a href="#tools">The free tools</a><span>·</span><a href="#newsletter">Get them by email</a></p>
 
     <!-- Socials. To add one, copy a list item and swap the href, glyph and
          label. Only accounts that actually exist go here — a dead social link
