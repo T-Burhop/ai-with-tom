@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How my AI editor actually works — AI With Tom</title>
+<meta name="description" content="The video wasn't a mock-up. Here's what the editor really does, step by step, and the one idea you can steal today.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="How my AI editor actually works">
+<meta property="og:description" content="The video wasn't a mock-up. Here's what the editor really does, step by step, and the one idea you can steal today.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI With Tom">
+<meta property="og:url" content="https://ai-with-tom.com/editor.html">
+<meta property="og:image" content="https://ai-with-tom.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai-with-tom.com/og.png">
+<style>
+  :root{--bg:#fff;--surface:#f5f6f8;--border:#e3e5ea;--text:#16181d;--muted:#5d6470;
+    --ink:#0E1524;--accent:#2F6BFF;--accent-lt:#4D9CFF;--accent-tint:#EAF1FF;--amber:#E8952B;--amber-tint:#FFF4E0;--amber-text:#6b4310}
+  @media (prefers-color-scheme:dark){:root{--bg:#0d0e12;--surface:#171920;--border:#282b34;--text:#e9ebf0;--muted:#99a0ac;
+    --ink:#0a0d15;--accent:#7ea6ff;--accent-tint:#141c31;--amber-tint:#2a2013;--amber-text:#e0a469}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px 70px}
+  header{background:var(--ink);margin:0 -20px 40px;padding:52px 24px 46px}
+  .inner{max-width:720px;margin:0 auto}
+  .back{display:inline-block;color:var(--accent-lt);text-decoration:none;font-size:13px;font-weight:700;margin-bottom:22px}
+  .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-lt);font-weight:700;margin:0 0 14px}
+  h1{font-size:clamp(28px,6.5vw,40px);line-height:1.12;margin:0 0 16px;color:#fff;letter-spacing:-.02em}
+  .sub{color:#9FB4D9;font-size:17px;margin:0 0 20px;line-height:1.5}
+  .beats{color:var(--accent-lt);font-size:13px;font-weight:700;margin:0}
+  h2{font-size:25px;margin:52px 0 14px;letter-spacing:-.01em;line-height:1.2}
+  p{margin:0 0 13px}
+  .pull{background:var(--accent-tint);border-left:5px solid var(--accent);border-radius:0 8px 8px 0;padding:22px 24px;margin:26px 0;font-size:18px;font-weight:700;line-height:1.4}
+  .why{background:var(--surface);border-radius:8px;padding:16px 20px;margin:0 0 8px;font-size:14.5px;line-height:1.55}
+  .why b{color:var(--accent)}
+  .amber{background:var(--amber-tint);border-left:5px solid var(--amber);border-radius:0 8px 8px 0;padding:22px 24px;margin:26px 0}
+  .amber .lab{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:var(--amber-text);margin:0 0 12px}
+  .amber p{margin:0 0 10px;font-size:15.5px}.amber p:last-child{margin:0}
+  .flow{list-style:none;padding:0;margin:26px 0;counter-reset:s}
+  .flow li{counter-increment:s;position:relative;background:var(--surface);border-radius:10px;padding:18px 20px 18px 66px;margin:0 0 10px}
+  .flow li::before{content:counter(s);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;
+    background:var(--accent);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .flow b{display:block;font-size:16.5px;margin-bottom:3px}
+  .flow span{font-size:14.5px;color:var(--muted);line-height:1.5;display:block}
+  .prompt{background:var(--surface);border-left:5px solid var(--accent);border-radius:0 8px 8px 0;padding:24px 26px;margin:22px 0;font-size:15px;line-height:1.6}
+  .prompt p{margin:0 0 10px}.prompt p:last-child{margin:0}
+  .prompt .b{margin:0 0 6px;padding-left:14px}
+  .band{background:var(--ink);color:#fff;border-radius:14px;padding:34px 24px 26px;margin:44px 0 18px;text-align:center}
+  .band h3{margin:0 0 8px;font-size:22px;color:#fff;line-height:1.25}
+  .band p{color:#9FB4D9;font-size:15px;margin:0 auto 18px;max-width:460px}
+  .signup-stage{max-width:430px;margin:0 auto;min-height:163px}
+  @media (max-width:449px){.signup-stage{min-height:187px}}
+  .signup-embed{line-height:0}
+  .signup-embed iframe{max-width:100%!important;display:block;border:0}
+  .biz{border:2px solid var(--accent);border-radius:14px;padding:26px 24px;margin:18px 0 0}
+  .biz .lab{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0 0 10px}
+  .biz h3{margin:0 0 8px;font-size:21px;line-height:1.25}
+  .biz p{font-size:15px;color:var(--muted)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:13px 20px;border-radius:8px;margin-top:4px}
+  footer{background:var(--ink);margin:56px -20px 0;padding:36px 24px;color:#fff}
+  footer p{margin:0 0 6px;font-size:14px;line-height:1.55}
+  footer .handle{color:var(--accent-lt);font-weight:700;font-size:16px;margin-top:14px}
+</style>
+<!-- Cloudflare Web Analytics — cookieless, no consent banner needed. -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "eb91853dde87452083fb3bac770fae33"}'></script>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <a class="back" href="index.html">&larr; AI With Tom</a>
+    <p class="eyebrow">You commented EDITOR</p>
+    <h1>How my AI editor actually works</h1>
+    <p class="sub">The video wasn't a mock-up. Here's what's really going on behind it, and the one idea you can take today.</p>
+    <p class="beats">5 MINUTE READ &nbsp;·&nbsp; NO SALES PITCH &nbsp;·&nbsp; ONE THING TO STEAL</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<h2>First, what you actually watched</h2>
+<p>Loads of "AI is editing my video" clips are just animations. Someone drags boxes around and calls it AI.</p>
+<p>Mine replays a <b>real edit</b>. When the editor cuts a video, it saves a record of every decision: where it cut, where it zoomed, which lines it kept. The screen you saw reads that record and plays it back. The cuts on screen are the cuts that were really made.</p>
+<p>So yes, the visual is dressed up to look good. But it's not made up.</p>
+
+<h2>What happens when footage goes in</h2>
+<ol class="flow">
+  <li><b>Raw footage goes in</b><span>Straight off a phone or camera, uploaded to the system. No trimming first.</span></li>
+  <li><b>It cuts the dead air</b><span>Pauses and fillers come out. Every word stays whole, and the video starts and ends on a full sentence, never halfway through a thought.</span></li>
+  <li><b>It styles it</b><span>Punch-in zooms, captions, pop-up cards, a colour grade and a music bed, all in that account's own look.</span></li>
+  <li><b>It checks its own work</b><span>Before anything ships, a checker looks for dead air, a hook that takes too long to land, and stretches where nothing changes on screen.</span></li>
+  <li><b>A human signs it off</b><span>The edit lands for review. Notes go back in, or it gets approved and dropped into the posting calendar.</span></li>
+</ol>
+
+<div class="pull">None of that is one magic button. It's a lot of small, boring rules, written down and followed every single time.</div>
+
+<h2>The bit that actually makes it good</h2>
+<p>The early edits needed a lot of notes. What fixed that wasn't a better AI model. It was this:</p>
+<p><b>Every note I give becomes a written rule.</b> "Cuts are too quick." "Don't end on a half sentence." "Too many sound effects." Each one gets written down with a date, and every edit after that follows it.</p>
+<p>So the editor doesn't just do what I say once. It remembers what I meant and gets closer to my taste with every video.</p>
+
+<div class="amber">
+  <p class="lab">Being straight with you</p>
+  <p>It runs on Claude Code plus a pile of custom scripts and instructions on my own machine. It isn't an app you can download, and I'm not handing out the setup.</p>
+  <p>But the idea that makes it work doesn't need any of that. You can use it today, in ChatGPT, for free.</p>
+</div>
+
+<h2>Steal this: write your taste down</h2>
+<p>Most people ask AI to "make this video better" and get something generic back. It doesn't know what <i>better</i> means to you, because you've never told it.</p>
+<p>Fix that once. Take your three best videos, the ones you're proudest of or that did best, and paste this:</p>
+
+<div class="prompt">
+  <p>I'm going to describe my three best short videos. For each one I'll tell you what happens in the first 3 seconds, how fast the cuts are, what the captions look like, whether there's music, and how it ends.</p>
+  <p><b>[describe video 1]</b><br><b>[describe video 2]</b><br><b>[describe video 3]</b></p>
+  <p>Turn this into my <b>Edit Rules</b>: a numbered list of short, specific rules an editor could follow without asking me anything. Rules like:</p>
+  <p class="b">• "The hook is said out loud in the first 2 seconds"</p>
+  <p class="b">• "No pause longer than half a second"</p>
+  <p class="b">• "Captions: white, bottom third, max 4 words on screen"</p>
+  <p>Only write rules that all three videos actually follow. If something's different between them, ask me which one I prefer instead of guessing.</p>
+</div>
+
+<div class="why"><b>Why the last line matters</b>: without it, AI fills the gaps with average advice and you end up with someone else's style. With it, every rule is really yours.</div>
+<div class="why"><b>Then keep it alive</b>: every time you edit something and think "that's wrong", add a rule. Paste the list in whenever you ask AI for edit feedback, or hand it to whoever edits for you. That list <i>is</i> the editor. Everything else is just tools.</div>
+
+<div class="band">
+  <h3>Want the next build as it happens?</h3>
+  <p>One email when I've built, broken or learned something worth sending. No spam.</p>
+  <div class="signup-stage"><div class="signup-embed">
+    <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="6562906f-81d9-4ca8-a6a0-018ce065f37b"></script>
+  </div></div>
+</div>
+
+<div class="biz">
+  <p class="lab">Run a business?</p>
+  <h3>This editor is the engine inside the Content OS</h3>
+  <p>For businesses that want their content edited, scheduled and posted without hiring an editor. You film, it does the rest, and you approve everything before it goes out.</p>
+  <a class="btn" href="https://thecontentos.co.uk/call">See how it would work for yours &rarr;</a>
+</div>
+
+</div>
+
+<footer>
+  <div class="inner">
+    <p><strong>Made by Tom Burhop</strong>. I build this stuff for my own use first.</p>
+    <p>If it works for me, I share it.</p>
+    <p class="handle">@ai_with_tom_</p>
+  </div>
+</footer>
+
+</body>
+</html>
